@@ -225,6 +225,10 @@ quotation shown to a reader.
 
 ### Phase 0 — Shared parser (prerequisite)
 
+**Done 2026-12-10** (see `PLAN.md` §4). `read_pages(vol_dir)` returns `Page` objects (file, pdf, printed, lines,
+terms); `parse_terms` returns `Term` (type, section, head, sub, depth, subheading); `normalise` is the search form.
+
+
 - Move the page-note and term parsing out of `tools/build_index.py` into `tools/khutbat_data.py`, as functions:
   `read_pages(vol_dir)`, `parse_terms(lines)`, `normalise(s)`, plus `MERGE`, `PEOPLE_MERGE`, `TYPE_MAP`.
 - `build_index.py` and `build_site.py` import it. Check: every volume's `index.json` and every `site/vNN.html` is

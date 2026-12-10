@@ -118,7 +118,7 @@ Owner's decisions this session:
 How the site is built:
 - `python3 -I tools/build_index.py "<vol dir>/page-notes" "<vol dir>" "<vol dir>/toc.tsv"` (refreshes index.json)
 - `python3 -I tools/build_site.py site` writes `site/index.html` (volume list) and `site/v01.html`.
-  Add each new volume to `VOLUMES` in `tools/build_site.py`.
+  Add each new volume to `VOLUMES` in `tools/khutbat_data.py` (the shared page-note reader).
 - `v01.html` routes on the hash: `#contents`, `#index`, `#p25` (printed page), `#h7` (row 7 of toc.tsv).
 - Pages with only a `خلاصہ` show the summary with a notice that the full text is pending.
 - Preview for the owner (private artifact): https://claude.ai/artifact/BJf9yjkgpMPxrtyiVvyq5r

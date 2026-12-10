@@ -10,70 +10,13 @@ Output: index.json (structured) and index.html (printable, RTL).
 import sys, os, re, json, html
 from collections import defaultdict
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from khutbat_data import (TYPE_MAP, SECTIONS, MERGE, PEOPLE_MERGE, FOLD, STRIP, URDU_DIG, ASCII_DIG, ud,
+                          read_pages, parse_terms, canonical_head)
+
 SRC, OUT = sys.argv[1], sys.argv[2]
 TOC = sys.argv[3] if len(sys.argv) > 3 else None
 
-TYPE_MAP = {
-    'موضوع': 'topics', 'قاعدہ': 'sayings', 'قاعدہ فقہیہ': 'sayings', 'قول': 'sayings',
-    'آیت': 'ayat', 'حدیث': 'hadith', 'شخصیت': 'people', 'حکایت': 'stories',
-    'مثال': 'parables', 'مقام': 'places', 'کتاب': 'books', 'شعر': 'poetry', 'دعا': 'hadith',
-}
-SECTIONS = [
-    ('topics', 'اشاریۂ موضوعات'), ('ayat', 'اشاریۂ آیات قرآنی'), ('hadith', 'اشاریۂ احادیث و ادعیہ'),
-    ('people', 'اشاریۂ شخصیات'), ('stories', 'اشاریۂ حکایات و واقعات'), ('parables', 'اشاریۂ تمثیلات'),
-    ('places', 'اشاریۂ مقامات'), ('books', 'اشاریۂ کتب'), ('poetry', 'اشاریۂ اشعار'),
-    ('sayings', 'اشاریۂ اقوال و قواعد'),
-]
-
-# Heads that are spelling/wording variants of one heading.
-MERGE = {
-    'ارادۂ آخرت': 'ارادہ', 'ارادۂ دنیا': 'ارادہ', 'قصد و ارادہ': 'ارادہ',
-    'شیخ کامل': 'شیخ کامل', 'شیوخ کاملین': 'شیوخ', 'شیخ محقق': 'شیوخ', 'مشائخ': 'شیوخ',
-    'پیران باطل': 'شیوخ', 'پیران دنیا دار': 'شیوخ',
-    'صحبت اہل اللہ': 'صحبت', 'صحبت علماء': 'صحبت', 'صحبت بد': 'صحبت', 'صحبت صادقین': 'صحبت',
-    'صحبت عشاق': 'صحبت',
-    'مراقبۂ موت': 'مراقبہ', 'مراقبۂ آخرت': 'مراقبہ',
-    'موت کی یاد': 'موت', 'موت کی تمنا': 'موت', 'موت کا اشتیاق': 'موت',
-    'طالب آخرت': 'طلب آخرت', 'طالب دنیا': 'طلب دنیا',
-    'ترجیح دنیا': 'ترجیح دنیا علی الآخرۃ',
-    'ریاء و عجب': 'ریاء', 'عجب': 'عجب',
-    'نعمائے جنت': 'جنت', 'نعمائے آخرت': 'آخرت',
-    'رضا بالقضاء': 'رضا', 'رضائے الٰہی': 'رضا',
-    'محبت الٰہی': 'محبت الٰہی', 'حب اللہ': 'محبت الٰہی', 'عشق الٰہی': 'محبت الٰہی',
-    'محبت طبعیہ و عقلیہ': 'محبت',
-    'علماء و طلبہ': 'علماء', 'علماء و دراویش': 'علماء', 'علماء پر اعتراض': 'علماء',
-    'علماء سے سوال': 'علماء', 'علماء کی عزت': 'علماء', 'علماء کی خدمت': 'علماء',
-    'قساوت قلب': 'قساوت قلب', 'منکر تقدیر': 'تقدیر',
-    'کسب دنیا و حب دنیا': 'کسب دنیا', 'تعلق مع اللہ': 'نسبت مع اللہ',
-    'طریق وصول الی اللہ': 'وصول الی اللہ', 'خدا تک پہنچنے کا راستہ': 'وصول الی اللہ',
-    'زاہد خشک': 'زہد', 'قیامت': 'قیامت', 'حشر': 'قیامت',
-    'اولاد کی موت': 'اولاد', 'تعلیم اولاد': 'اولاد', 'تعلیم اطفال': 'اولاد',
-    'اطمینان بالدنیا': 'اطمینان بالدنیا', 'رضا بالدنیا': 'رضا بالدنیا',
-    'عورتیں': 'عورتیں', 'مستورات': 'عورتیں',
-    'حکیم الامتؒ کے احوال': 'حکیم الامتؒ (ذاتی احوال)',
-    'وعظ کی تاریخ': 'مواعظ (تاریخ و مقام)',
-    'اہل سنت': 'اہل سنت والجماعت', 'امر بالمعروف': 'امر بالمعروف و نہی عن المنکر',
-    'انفاق': 'انفاق فی سبیل اللہ', 'بدعات': 'بدعت', 'بدعت و جہالت': 'بدعت',
-    'تجدید ایمان': 'تجدید ایمان و نکاح', 'تکلفات': 'تکلف', 'جزا': 'جزا و سزا',
-    'دین دار': 'دیندار', 'دین داری': 'دیندار', 'رجا': 'رجاء', 'ذکر و شغل': 'ذکر',
-    'سوال کرنا': 'سوال', 'حال و مقام': 'حال', 'حال و اعمال': 'حال', 'حال کے حصول کا طریقہ': 'حال',
-    'جہنم': 'دوزخ', 'دوزخ میں تعذیب و تہذیب': 'دوزخ', 'دنیا کو آخرت پر ترجیح': 'ترجیح دنیا علی الآخرۃ',
-    'مردے': 'مردہ', 'معجزہ': 'معجزات', 'ملازمت، زمینداری، تجارت': 'ملازمت', 'ملازمت و زراعت': 'ملازمت',
-    'کبر': 'تکبر', 'رخصت': 'عزیمت و رخصت', 'عزیمت': 'عزیمت و رخصت', 'ہدایا': 'ہدیہ',
-    'وظائف و نوافل': 'وظائف', 'معرفت الٰہی': 'معرفت', 'کشف و خواب': 'کشف', 'کشف و کرامات': 'کشف',
-    'حزن': 'غم', 'فقر و فاقہ': 'فاقہ', 'عذاب قبر و دوزخ': 'عذاب قبر',
-    'صغائر': 'گناہ صغیرہ و کبیرہ', 'صغیرہ گناہ': 'گناہ صغیرہ و کبیرہ', 'کبیرہ و صغیرہ': 'گناہ صغیرہ و کبیرہ',
-    'شکوہ الٰہی': 'شکایت الٰہی', 'متکلمین و حکماء': 'متکلمین', 'نیکیاں': 'نیکی', 'نیک عمل': 'نیکی',
-    'اعمال صالحہ': 'عمل صالح', 'لذات دنیوی': 'لذات دنیا', 'توجہ': 'توجہ شیخ', 'توجہ متعارف': 'توجہ شیخ',
-    'سالکین کا دھوکہ': 'سالکین', 'زمیندار': 'زمینداری', 'اتباع': 'اتباع سنت', 'سنت': 'اتباع سنت',
-    'رجاء': 'خوف و رجاء', 'خوف و خشیت': 'خوف',
-}
-PEOPLE_MERGE = {
-    'حافظ ضامن شہیدؒ': 'حافظ محمد ضامن شہیدؒ', 'حضرت عباسؓ': 'حضرت عباس بن عبدالمطلبؓ',
-    'مولانا فضل الرحمٰن گنج مرادآبادیؒ': 'مولانا شاہ فضل الرحمٰن گنج مرادآبادیؒ',
-    'مولوی سعید احمد': 'مولوی سعید احمد تھانوی', 'سعید احمد تھانوی': 'مولوی سعید احمد تھانوی',
-    'شیخ فرید الدین (گنج شکر یا عطار)ؒ': 'شیخ فریدؒ', 'ظفر احمد عثمانیؒ': 'مولانا ظفر احمد عثمانیؒ',
-}
 HONORIFIC_EXEMPT = {'شاہ ایران', 'شاہ جہان', 'حکیم سنائیؒ'}
 _HON = re.compile(r'^((حضرت|حضرات|مولانا|مولوی|شیخ|امام|حاجی|شاہ|حافظ|خواجہ|قاضی|علامہ|سید|نواب|حکیم|راجہ)\s+)+')
 class _H:
@@ -82,18 +25,12 @@ HONORIFIC = _H()
 
 URDU_ORDER = 'ا آ ب پ ت ٹ ث ج چ ح خ د ڈ ذ ر ڑ ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن ں و ہ ھ ء ی ے'.split()
 RANK = {c: i for i, c in enumerate(URDU_ORDER)}
-FOLD = str.maketrans({'ك': 'ک', 'ي': 'ی', 'ى': 'ی', 'ه': 'ہ', 'ة': 'ہ', 'ۃ': 'ہ', 'ۂ': 'ہ', 'أ': 'ا',
-                      'إ': 'ا', 'ٱ': 'ا', 'ؤ': 'و', 'ئ': 'ی', 'ۓ': 'ے', 'ھ': 'ھ'})
-STRIP = re.compile(r'''[\u064B-\u065F\u0670\u06D6-\u06ED\u0610-\u061A\uFDFA«»"'()\[\]،,.:؛!؟?\-]''')
 
 def sort_key(s):
     s = STRIP.sub('', s.translate(FOLD))
     s = re.sub(r'^(ال|حضرت |مولانا |شیخ |امام |حاجی |شاہ |حافظ |خواجہ |قاضی |علامہ |سید )', '', s) if False else s
     return [RANK.get(c, 200 + ord(c) % 1000) if c != ' ' else -1 for c in s]
 
-URDU_DIG = str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')
-ASCII_DIG = str.maketrans('۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩', '01234567890123456789')
-def ud(n): return str(n).translate(URDU_DIG)
 
 def ranges(pages):
     ps = sorted(set(pages)); out = []; i = 0
@@ -127,7 +64,6 @@ def parse_ayah(head):
     no = SURAH_NO.get(surah_key(name), 999)
     return name, nums, no, int(first[0]) if first else 0
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import difflib
 from arabic import norm as ar_norm
 
@@ -157,35 +93,18 @@ page_text = defaultdict(str)
 entries = defaultdict(lambda: defaultdict(lambda: defaultdict(set)))  # sec -> head -> sub -> pages
 summaries = {}
 strong = defaultdict(lambda: defaultdict(lambda: defaultdict(set)))  # heading/main references
-for fn in sorted(os.listdir(SRC)):
-    if not fn.endswith('.txt'): continue
-    page = None; in_terms = False
-    for line in open(os.path.join(SRC, fn), encoding='utf-8'):
-        line = line.rstrip('\n')
-        m = re.match(r'^=== (\d+) \| (\d+)', line)
-        if m: page = int(m.group(2)); in_terms = False; continue
-        if line.startswith('خلاصہ:') and page: summaries[page] = line[6:].strip()
-        if line.startswith('## terms'): in_terms = True; continue
-        if line.startswith('#'): in_terms = False; continue
-        if not in_terms and page is not None: page_text[page] += ' ' + line
-        if not in_terms or ':' not in line or page is None: continue
-        typ, rest = line.split(':', 1)
-        sec = TYPE_MAP.get(typ.strip())
-        if not sec: continue
-        lab = re.search(r'\s*\|\s*(heading|main|mention)\s*$', rest)
-        if lab: rest = rest[:lab.start()]
-        # From Vol 17 on, terms carry the sub-heading they belong to (`| تمہید`) instead of a label;
-        # drop it so it does not become part of the index head (treated as a mention).
-        rest = re.sub(r'\s*\|[^|>]*$', '', rest) if '|' in rest else rest
-        strong_ref = bool(lab) and lab.group(1) in ('heading', 'main')
-        head, _, sub = rest.partition('>')
-        head, sub = head.strip(), sub.strip()
-        if sec == 'topics': head = MERGE.get(head, head)
-        if sec == 'people': head = PEOPLE_MERGE.get(head, re.sub(r'\s*\(.*?\)\s*$', '', head))
-        if typ.strip() in ('حدیث', 'دعا') and not sub and not quoted_on(head, page_text[page]):
+pages = read_pages(SRC)
+for pg in pages:
+    for line in pg.lines:
+        if line.startswith('خلاصہ:') and pg.printed: summaries[pg.printed] = line[6:].strip()
+        if not line.startswith('#'): page_text[pg.printed] += ' ' + line
+for pg in pages:
+    for t in parse_terms(pg.terms):
+        head, sub = canonical_head(t.section, t.head), t.sub
+        if t.type in ('حدیث', 'دعا') and not sub and not quoted_on(head, page_text[pg.printed]):
             sub = MEANING
-        entries[sec][head][sub].add(page)
-        if strong_ref: strong[sec][head][sub].add(page)
+        entries[t.section][head][sub].add(pg.printed)
+        if t.strong: strong[t.section][head][sub].add(pg.printed)
 
 def esc(s): return html.escape(s)
 

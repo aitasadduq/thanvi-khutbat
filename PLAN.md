@@ -372,7 +372,7 @@ owner rejects (DIFFERS decisions also go in quran-decisions.tsv so they survive 
 6. Apply DIFFERS/CITE/hadith corrections yourself (rule 1a): DIFFERS decisions in `quran-decisions.tsv`, citation
    notes on the page, hadith slips fixed; log all in `reports/volNN-corrections.md`; rerun step 4 with `--write`.
 7. `python3 -I tools/build_index.py "<vol dir>/page-notes" "<vol dir>" "<vol dir>/toc.tsv"`;
-   add the volume to `VOLUMES` in `tools/build_site.py`; `python3 -I tools/build_site.py site`; browser check;
+   add the volume to `VOLUMES` in `tools/khutbat_data.py` (moved there from `build_site.py`, 2026-12-10); `python3 -I tools/build_site.py site`; browser check;
    republish the preview.
 8. Update this file (Status, Next steps), commit, push, and continue with the next volume (no waiting).
    Preview watches (2026-11-07): a session can watch at most 10 artifacts for comments sent to Claude. Keep the 10
@@ -445,7 +445,17 @@ owner rejects (DIFFERS decisions also go in quran-decisions.tsv so they survive 
   `python3 -m pip install --break-system-packages --ignore-installed pillow`. `pdfimages -f/-l` numbers its output
   from 000, so rename to `p-<pdf page - 1>` before `halves.py`.
 - The owner will review `reports/vol02-corrections.md` … `reports/vol21-corrections.md` at leisure; revert anything the owner rejects.
-- Question answering (RAG) over the books: revised plan in `RAG_PLAN.md` (2026-11-06), awaiting the owner's go-ahead;
-  transcription stays the priority.
+- Question answering (RAG) over the books: revised plan in `RAG_PLAN.md` (2026-11-06). **Phase 0 done 2026-12-10**
+  (requested by Anas Tasadduq, branch `claude/project-thread-i2u3z6` on the fork `aitasadduq/thanvi-khutbat`):
+  `tools/khutbat_data.py` is the one page-note reader (`read_pages`, `parse_terms`, `canonical_head`, `read_toc`,
+  `normalise`, `VOLUMES`, `MERGE`, `PEOPLE_MERGE`, `TYPE_MAP`); `build_index.py` and `build_site.py` import it, and
+  `build_site.volume_page_tokens(v)` + `locate()` give the RAG code the site's highlight links. Check: every
+  `index.json`/`index.html` and every `site/vNN.html` rebuilt byte-identical, except `site/v29.html` p. 31, where the
+  site used to hide a heading and 12 lines of text that follow a `## terms` block in `Vol 29 tasawwuf/page-notes/0018.txt`
+  (the index already read them); now shown. Found while checking, not fixed (text for the owner): stray ayah tails
+  after `## terms` (a term line split inside an ayah mark) in Vol 3 0317.txt and Vol 21 0059/0098/0116.txt — they are
+  in no page's text; the committed `index.json` of 22 volumes is older than `build_index.py` (a rebuild changes them).
+  Note for RAG: from Vol 17 on, terms carry a sub-heading tag instead of `| heading`/`| main`, so depth is mostly
+  "mention" there. Next: Phase 1 (`rag/build.py`, passages.jsonl and heads.jsonl). Transcription stays the priority.
 - Still open with the owner: the master heading list for the index (HANDOFF §2); creating the public site repo
   `iatasadduq/thanvi-khutbat-site` and turning on GitHub Pages (only after the owner approves).

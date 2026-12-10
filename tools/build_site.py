@@ -13,54 +13,15 @@ for publishing a preview as a claude.ai artifact.
 import sys, os, re, json, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VOLUMES = [
-    {'no': 1, 'title': 'دنیا و آخرت', 'dir': 'Index pilot - 01 dunya o akhiret'},
-    {'no': 2, 'title': 'علم و عمل', 'dir': 'Vol 02 ilm o amal'},
-    {'no': 3, 'title': 'دین و دنیا', 'dir': 'Vol 03 deen o dunya'},
-    {'no': 4, 'title': 'حقوق و فرائض', 'dir': 'Vol 04 huqooq o faraiz'},
-    {'no': 5, 'title': 'میلاد النبی', 'dir': 'Vol 05 milad un nabi'},
-    {'no': 6, 'title': 'نظام شریعت', 'dir': 'Vol 06 nizam e shariat'},
-    {'no': 7, 'title': 'حقیقت عبادت', 'dir': 'Vol 07 haqiqat e ibadat'},
-    {'no': 8, 'title': 'حقیقت مال و جاہ', 'dir': 'Vol 08 haqiqat e mal o jah'},
-    {'no': 9, 'title': 'فضائل صبر و شکر', 'dir': 'Vol 09 fazail e sabr o shukr'},
-    {'no': 10, 'title': 'فضائل صوم و صلوٰۃ', 'dir': 'Vol 10 fazail e saum o salat'},
-    {'no': 11, 'title': 'حقیقت تصوف و تقویٰ', 'dir': 'Vol 11 haqiqat e tasawwuf o taqwa'},
-    {'no': 12, 'title': 'محاسن اسلام', 'dir': 'Vol 12 mahasin e islam'},
-    {'no': 13, 'title': 'دعوت و تبلیغ', 'dir': 'Vol 13 dawat o tabligh'},
-    {'no': 14, 'title': 'جزا و سزا', 'dir': 'Vol 14 jaza o saza'},
-    {'no': 15, 'title': 'تسلیم و رضا', 'dir': 'Vol 15 tasleem o raza'},
-    {'no': 16, 'title': 'برکات رمضان', 'dir': 'Vol 16 barakat e ramazan'},
-    {'no': 17, 'title': 'سنت ابراہیم', 'dir': 'Vol 17 sunnat e ibrahim'},
-    {'no': 18, 'title': 'مفاسد گناہ', 'dir': 'Vol 18 mafasid e gunah'},
-    {'no': 19, 'title': 'آداب انسانیت', 'dir': 'Vol 19 adab e insaniyat'},
-    {'no': 20, 'title': 'حقوق الزوجین', 'dir': 'Vol 20 huqooq uz zaujain'},
-    {'no': 21, 'title': 'تدبیر و توکل', 'dir': 'Vol 21 tadbeer o tawakkul'},
-    {'no': 22, 'title': 'ذکر و فکر', 'dir': 'Vol 22 zikr o fikr'},
-    {'no': 23, 'title': 'راہ نجات', 'dir': 'Vol 23 rah e najat'},
-    {'no': 24, 'title': 'موت و حیات', 'dir': 'Vol 24 maut o hayat'},
-    {'no': 25, 'title': 'حدود و قیود', 'dir': 'Vol 25 hudood o quyood'},
-    {'no': 26, 'title': 'اصلاح اعمال', 'dir': 'Vol 26 islah e aamal'},
-    {'no': 27, 'title': 'فضائل علم', 'dir': 'Vol 27 fazail e ilm'},
-    {'no': 28, 'title': 'اصلاح ظاہر', 'dir': 'Vol 28 islah e zahir'},
-    {'no': 29, 'title': 'تصوف', 'dir': 'Vol 29 tasawwuf'},
-    {'no': 30, 'title': 'خیر الاعمال', 'dir': 'Vol 30 khair ul aamal'},
-    {'no': 31, 'title': 'رحمت دو عالم', 'dir': 'Vol 31 rahmat e do alam'},
-]
+from khutbat_data import ROOT, VOLUMES, URDU_DIG, ud, norm, read_pages, read_toc   # noqa: F401 (re-exported)
 TOTAL_VOLUMES = 32
 # Where readers report mistakes: "new issue" page of the public site repository (prefilled with volume and page).
 REPORT_URL = 'https://github.com/iatasadduq/thanvi-khutbat-site/issues/new'
 
-URDU_DIG = str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')
 ORDINAL = {1: 'اول', 2: 'دوم', 3: 'سوم', 4: 'چہارم', 5: 'پنجم', 6: 'ششم', 7: 'ہفتم', 8: 'ہشتم',
            9: 'نہم', 10: 'دہم'}
-def ud(n): return str(n).translate(URDU_DIG)
 def esc(s): return html.escape(s, quote=True)
 
-FOLD = str.maketrans({'ك': 'ک', 'ي': 'ی', 'ى': 'ی', 'ه': 'ہ', 'ة': 'ہ', 'ۃ': 'ہ', 'ۂ': 'ہ', 'أ': 'ا',
-                      'إ': 'ا', 'ٱ': 'ا', 'ؤ': 'و', 'ئ': 'ی', 'ۓ': 'ے', 'آ': 'ا'})
-STRIP = re.compile(r'''[ً-ٰٟۖ-ۭؐ-ؚ«»"'()\[\]،,.:؛!؟?\-]''')
-def norm(s): return re.sub(r'\s+', ' ', STRIP.sub('', s.translate(FOLD))).strip()
 
 # Arabic is marked in page-notes: ﴿9:119|ayah text﴾ (verified Qur'an text) and «…» (hadith, dua, other Arabic).
 # Both are set in the same Arabic face. Unmarked words with full harakat (fatha..sukun) also get the Arabic face.
@@ -92,22 +53,12 @@ def inline(text):
 
 
 def read_volume(vdir):
-    """Return {printed_page: {'pdf', 'lines', 'summary', 'heads'}} from page-notes/*.txt."""
+    """Return {printed_page: {'pdf', 'lines', 'summary', 'heads'}} from page-notes (read by khutbat_data)."""
     pages = {}
-    ndir = os.path.join(vdir, 'page-notes')
-    for fn in sorted(os.listdir(ndir)):
-        if not fn.endswith('.txt'): continue
-        cur = None; in_terms = False
-        for line in open(os.path.join(ndir, fn), encoding='utf-8'):
-            line = line.rstrip('\n')
-            m = re.match(r'^=== (\d+) \| (\d+)', line)
-            if m:
-                cur = {'pdf': int(m.group(1)), 'lines': [], 'summary': None, 'heads': []}
-                pages[int(m.group(2))] = cur; in_terms = False
-                continue
-            if cur is None: continue
-            if line.strip() == '## terms': in_terms = True; continue
-            if in_terms: continue
+    for pg in read_pages(vdir):
+        cur = {'pdf': pg.pdf, 'lines': [], 'summary': None, 'heads': []}
+        pages[pg.printed] = cur
+        for line in pg.lines:
             if line.startswith('خلاصہ:'):
                 cur['summary'] = line[len('خلاصہ:'):].strip(); continue
             if line.startswith('#'):
@@ -119,11 +70,6 @@ def read_volume(vdir):
             if line.strip():
                 cur['lines'].append(('t', 0, line.strip()))
     return pages
-
-
-def read_toc(vdir):
-    rows = [l.rstrip('\n').split('\t') for l in open(os.path.join(vdir, 'toc.tsv'), encoding='utf-8')][1:]
-    return [{'n': i + 1, 'khutba': k, 'title': t, 'page': int(p)} for i, (k, t, p) in enumerate(rows) if p]
 
 
 def khutbas_of(toc):
@@ -615,21 +561,34 @@ window.addEventListener('hashchange',route);route();
 '''
 
 
-def build_volume(v, artifact=False):
+def render_pages(v):
+    """Read a volume and render its pages: (pages, toc, khutbas, [page article html in page order])."""
     vdir = os.path.join(ROOT, v['dir'])
     pages = read_volume(vdir)
     toc = read_toc(vdir)
     ks = khutbas_of(toc)
-    index = json.load(open(os.path.join(vdir, 'index.json'), encoding='utf-8'))
     first_titles = {norm(k['rows'][0]['title']) for k in ks} | {norm(k['name']) for k in ks}
-    vt = f'جلد {ORDINAL.get(v["no"], ud(v["no"]))}'
-    title = f'خطبات حکیم الامت، {vt}'
-
     arts = []
     for no in sorted(pages):
         here = [r for r in toc if r['page'] == no]
         k = next((x['name'] for x in reversed(ks) if x['page'] <= no), '')
         arts.append(render_page(no, pages[no], here, k, first_titles))
+    return pages, toc, ks, arts
+
+
+def volume_page_tokens(v):
+    """{printed page: page_tokens()} for a volume, as the site renders it. With locate() this gives the same
+    highlight links as the index: f'v{no:02d}.html#p{page}~{locate(toks[page], [words])}' (RAG_PLAN.md §7.2)."""
+    pages, _, _, arts = render_pages(v)
+    return {no: page_tokens(a) for no, a in zip(sorted(pages), arts)}
+
+
+def build_volume(v, artifact=False):
+    vdir = os.path.join(ROOT, v['dir'])
+    pages, toc, ks, arts = render_pages(v)
+    index = json.load(open(os.path.join(vdir, 'index.json'), encoding='utf-8'))
+    vt = f'جلد {ORDINAL.get(v["no"], ud(v["no"]))}'
+    title = f'خطبات حکیم الامت، {vt}'
     n_full = sum(1 for p in pages.values() if any(t == 't' for t, _, _ in p['lines']))
     full_nums = [n for n in sorted(pages) if any(t == 't' for t, _, _ in pages[n]['lines'])]
 
