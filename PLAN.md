@@ -6,7 +6,11 @@ Update the **Status** and **Next steps** sections at the end of every working se
 
 ---
 
-## 1. Status (2026-12-06)
+## 1. Status (2026-12-21)
+
+- **RAG go-ahead (2026-12-21): Anas Tasadduq (owner) gave the go-ahead for the question-answering work in
+  `RAG_PLAN.md`; it waits for no one else.** Phase 0 done 2026-12-10; Phase 1 data build (`rag/build.py`) done
+  2026-12-21 on the fork `aitasadduq/thanvi-khutbat` (details under §4, RAG entry). Transcription work is unchanged.
 
 - **Ayat (2026-12-06): every ayah on the site is now Quran.com's Indo-Pak text** with the owner's three words (rule 10). Volume 32 still not started.
 - **Owner (2026-11-15): finish Volume 31 but do not start Volume 32.**
@@ -456,6 +460,19 @@ owner rejects (DIFFERS decisions also go in quran-decisions.tsv so they survive 
   after `## terms` (a term line split inside an ayah mark) in Vol 3 0317.txt and Vol 21 0059/0098/0116.txt — they are
   in no page's text; the committed `index.json` of 22 volumes is older than `build_index.py` (a rebuild changes them).
   Note for RAG: from Vol 17 on, terms carry a sub-heading tag instead of `| heading`/`| main`, so depth is mostly
-  "mention" there. Next: Phase 1 (`rag/build.py`, passages.jsonl and heads.jsonl). Transcription stays the priority.
+  "mention" there.
+  **Phase 1 data build done 2026-12-21** (go-ahead from Anas Tasadduq, owner, 2026-12-21; branch
+  `claude/project-thread-coxv41` on the fork, based on the Phase 0 branch): `python3 -I rag/build.py [--vol N]
+  [--no-links]` writes `rag/data/passages.jsonl`, `heads.jsonl` and `stats.json` (gitignored, ~105 MB; about
+  2 min for Vols 1–31, 20 s with `--no-links`). Result for Vols 1–31: 21,333 passages (median 278 words, cap
+  ~460; never across two sermons; split at sub-headings, a section under 80 words carried into the next one; a
+  sentence cut by a page break kept whole and listed on both pages; footnotes moved after the sentence they
+  interrupt; the خطبہ ماثورہ line dropped, since it is the same in every sermon), every one of the 88,702 page
+  terms given to the passage on its page whose words fit it best (title-only pages: the passage that follows),
+  21,286 passages with a highlight link `vNN.html#p<page>~<locator>` from `build_site.locate()`, and 98,529
+  head rows (45,761 heads + 52,768 sub-entries, heads merged as in the index). Passage text covers the page
+  text word for word except the dropped خطبہ ماثورہ lines (counts per volume in `stats.json`).
+  Next (rest of Phase 1): the browser search page on the site (lists A and C, lexical, loaded on demand).
+  Transcription stays the priority.
 - Still open with the owner: the master heading list for the index (HANDOFF §2); creating the public site repo
   `iatasadduq/thanvi-khutbat-site` and turning on GitHub Pages (only after the owner approves).
