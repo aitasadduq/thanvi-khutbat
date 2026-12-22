@@ -110,62 +110,62 @@ The owner reviews these and names anything to revert.
 | 447 (pr. 446) | «ولن یمل اللہ حتی تملوا» | indexed under ان اللہ لا یمل حتی تملوا | Bukhari 43 «فان اللہ لا یمل حتی تملوا» |
 | 447 (pr. 446) | «ہمارے حضرت استاد» (rule on revising lessons) | indexed with مولانا محمد یعقوب نانوتویؒ | the author's usual «استاد»; not named on this page |
 | 448 (pr. 447) | summary line «موانع الطریق کی تفصیل…» printed at the foot of p. 447 | moved to the رفع الموانع title page (0448.txt) | it belongs to the next sermon |
-| 452 (pr. 451) | «رایت ربی فی صورة شاب امرد» | indexed as a hadith term; the sermon itself calls it fabricated | kept as printed |
-| 453 (pr. 452) | «افلا ینظرون الی الابل کیف خلقت» | marked as al-Ghashiya 88:17 | |
-| 453 (pr. 452) | «غیر هذا او بدله», «قل ما یکون لی ان ابدله من تلقاء نفسی» | marked as Yunus 10:15 | |
-| 454 (pr. 453) | two short gaps in the scan («غفرت … الحت یا احللت», «اس پر پہنچ کر … سے ساقط») | marked [—]; «الحت» read as «ابحت» | scan damaged mid-page |
-| 455 (pr. 454) | «خدا کے مشغول ہو» | kept as printed | «خدا کے ساتھ» intended |
-| 455 (pr. 454) | «جن پر توحید اور تمیہ کی شان غالب ہے» | kept as printed | sense unclear (perhaps «تنزیہ») |
-| 457 (pr. 456) | «فرحوا بما عندهم من العلم» | marked as Ghafir 40:83 | |
-| 458 (pr. 457) | «ولقد ارسلنا رسلا من قبلک وجعلنا لهم ازواجا وذریة» | marked as al-Ra`d 13:38 | |
-| 458 (pr. 457) | «مصیبت اور ان کو خدائے تعالیٰ سے مشغول کر دے» | kept as printed | probably «مصیبت ان کو…» |
-| 459 (pr. 458) | «انما اموالکم واولادکم فتنة» | marked as al-Taghabun 64:15 | |
-| 459 (pr. 458) | «ایک رئیس نجد کے» with ten sons | indexed under من لا یرحم لا یرحم | al-Aqra` ibn Habis (Bukhari 5997); the sermon's wording differs |
-| 460 (pr. 459) | «لیوث النهار ورهبان اللیل» | indexed under رہبان اللیل لیوث النہار | same saying, order reversed |
-| 461 (pr. 460) | Shah Ismail Shahid «انگوٹھا دکھا دیا» to an Awadh notable | indexed under the existing انگوٹھا story | other volumes tell it of a prince |
-| 462 (pr. 461) | «جناب رسول اللہ صلی اللہ علیہ وسلم کے پس اولاد کے ساتھ» | kept as printed | words seem dropped («کے قدم بقدم۔ پس…») |
-| 464 (pr. 463) | «یہ مثال عباد المکین کی ہے» | kept as printed | probably «عباد الممکنین» (those in تمکین) |
-| 464 (pr. 463) | «ضرور اس کے مکدر ہو جاتا» | kept as printed | «اس سے» intended |
-| 465 (pr. 464) | «یا اسفی علی یوسف وابیضت عیناہ من الحزن فهو کظیم» | marked as Yusuf 12:84; 12:85 and 12:86 also marked | |
-| 466 (pr. 465) | «انا ربکم الاعلیٰ» | marked as al-Nazi`at 79:24 | |
-| 466 (pr. 465) | «جن پر حال غالب تھا ان کو مصیبت میں کلفت محسوس ہوئی بلکہ لذت اور مزہ آیا» | kept as printed | «نہیں» seems dropped («کلفت محسوس نہیں ہوئی») |
-| 466 (pr. 465) | Rumi couplet: «رحمة اللہ ایں انا را در وفا / لعنة اللہ آں انا را در قفا» | kept as printed | elsewhere indexed with آں/ایں swapped; same couplet term used |
-| 467 (pr. 466) | «حق تعالیٰ کی صفت زیادت علوم کو مستحضر کیا جائے» | kept as printed | «زیادت علو» (exaltedness) intended |
-| 468 (pr. 467) | «قل لهم قولا بلیغا» | marked as al-Nisa 4:63 (وقل لهم فی انفسهم قولا بلیغا) | print omits «فی انفسهم»; the slices skip it too |
-| 468 (pr. 467) | «ولهم قلوب لا یفقهون بها» | marked as al-A`raf 7:179 (لهم قلوب لا یفقهون بها) | |
-| 468 (pr. 467) | verse «ان الکلام لفی الفؤاد وانما / جعل اللسان علی الکلام دلیلا» | kept as printed; indexed under the usual علی الفؤاد form | |
-| 471 (pr. 470) | «خدا سے دوسروں کے سامنے روؤ» | kept as printed | sense unclear in print (perhaps «خدا کے سامنے روؤ، دوسروں کے سامنے نہیں») |
-| 472 (pr. 471) | «دیوانے ہو گیا» | kept as printed | probably «دیوانے ہو گئے ہو» |
-| 472 (pr. 471) | companions not letting the Prophet's spittle fall | indexed with a sub-entry naming the Hudaybiya narration (Bukhari 2731) | the sermon does not name the source |
-| 473 (pr. 472) | «فان محمدا قدمات» | «قد مات» | spacing misprint |
-| 473 (pr. 472) | «وما محمد الا رسول … فلن یضر اللہ شیئا» | marked as Al Imran 3:144 | |
-| 474 (pr. 473) | «وما کان لنفس ان تموت الا باذن اللہ کتابا مؤجلا», «انک میت وانهم میتون» | marked as 3:145 and al-Zumar 39:30 | |
-| 474 (pr. 473) | «لم یکن الذین کفروا … فیها کتب قیمة» | marked as al-Bayyina 98:1–3 | |
-| 475 (pr. 474) | «اصیب بمصیبة فلیتعز بمصیبتی» | indexed under من اصیب بمصیبة فلیتعز بمصیبتی | footnote says «بلفظ آخر» (Ibn Majah 1599 has a different wording) |
-| 477 (pr. 476) | «والذین جاهدوا فینا لنهدینهم سبلنا» | marked as al-Ankabut 29:69 | |
-| 478 (pr. 477) | «اس سے اعتراض کرو» | kept as printed | «اعراض» intended (glossing فان تولیتم) |
-| 480 (pr. 479) | asbab al-nuzul of 64:14 (people kept by families from coming to the Prophet) | indexed as a hadith term | Tirmidhi 3317 (Ibn Abbas) |
-| 480 (pr. 479) | «جس پر غصہ متحمل ہونے کے بعد» | kept as printed | probably «محتمل» |
-| 481 (pr. 480) | «مدلول فصی نہیں» | kept as printed | «مدلول نصی» intended |
-| 481 (pr. 480) | «شیطان یتبع شیطانة» | indexed as a hadith term | Abu Dawud 4940, Ibn Majah 3765 |
-| 482 (pr. 481) | «قل بئسما یأمرکم به ایمانکم» | marked as al-Baqara 2:93 | |
-| 483 (pr. 482) | «ومن الناس من یتخذ من دون اللہ اندادا یحبونهم کحب اللہ» | marked as al-Baqara 2:165 | |
-| 483 (pr. 482) | «ولا تعجبک اموالهم ولا اولادهم انما یرید اللہ لیعذبهم بها فی الحیوة الدنیا» | marked as al-Tawba 9:55 (فلا تعجبک) | print mixes 9:55 and 9:85 |
-| 484 (pr. 483) | Rumi line «ہر چہ جز معشوق باشد جملہ سوخت» | kept as printed; indexed under the usual «باقی» form | |
-| 485 (pr. 484) | Ibrahim ibn Adham's son called «سلطان محمود» | kept as printed | named محمود elsewhere too |
-| 486 (pr. 485) | «مفضی کے المضرب ہو کر» | kept as printed | probably «مفضی الی المضرة» |
-| 486 (pr. 485) | «ما هذه التماثیل التی انتم لها عاکفون» | marked as al-Anbiya 21:52 | |
-| 488 (pr. 487) | companion's wife crying «ہائے میرے سردار», angels asking «کیا تو ایسا تھا» | indexed as the Abdullah ibn Rawaha hadith | Bukhari 4267 (his sister, «واجبلاه»); the sermon tells it as «بیوی» |
-| 488 (pr. 487) | «جلال الدین سیوطی نے شرح الصدور میں» | indexed with امام سیوطیؒ and شرح الصدور | |
-| 489 (pr. 488) | «والقلب یزنی وزناه ان یشتهی» | indexed under العینان تزنیان … والقلب یہوی ویتمنی | the sermon's wording is a paraphrase (Bukhari 6243, Muslim 2657) |
-| 489 (pr. 488) | «انا منزلون علی اهل هذه القریة رجزا من السماء بما کانوا یفسقون» | marked as al-Ankabut 29:34 | |
-| 489 (pr. 488) | «مر دلیں تو فوراً لوگوں کو بدگمانی ہوتی ہے» | kept as printed | words seem dropped at the page turn |
-| 493 (pr. 492) | «ومن یوق نفسه (جو شخص اپنے بچے کی حرص سے)» | kept as printed | the gloss «بچے» seems a misprint for «نفس»; «یوق شح نفسه» intended |
-| 494 (pr. 493) | «اضعافا کثیرة» on «دوسرے مقام» | indexed as al-Baqara 2:245 | |
-| 494 (pr. 493) | «جب مفرط کو چھوڑ دو گے» | kept as printed | «حب مفرط» intended |
-| 495 (pr. 494) | «اس میں نہ کہیں وضع ہو جائیں» | kept as printed | «وضع» = deducted |
+| 453 (pr. 452) | «رایت ربی فی صورة شاب امرد» | indexed as a hadith term; the sermon itself calls it fabricated | kept as printed |
+| 454 (pr. 453) | «افلا ینظرون الی الابل کیف خلقت» | marked as al-Ghashiya 88:17 | |
+| 454 (pr. 453) | «غیر هذا او بدله», «قل ما یکون لی ان ابدله من تلقاء نفسی» | marked as Yunus 10:15 | |
+| 455 (pr. 454) | two short gaps in the scan («غفرت … الحت یا احللت», «اس پر پہنچ کر … سے ساقط») | marked [—]; «الحت» read as «ابحت» | scan damaged mid-page |
+| 456 (pr. 455) | «خدا کے مشغول ہو» | kept as printed | «خدا کے ساتھ» intended |
+| 456 (pr. 455) | «جن پر توحید اور تمیہ کی شان غالب ہے» | kept as printed | sense unclear (perhaps «تنزیہ») |
+| 458 (pr. 457) | «فرحوا بما عندهم من العلم» | marked as Ghafir 40:83 | |
+| 459 (pr. 458) | «ولقد ارسلنا رسلا من قبلک وجعلنا لهم ازواجا وذریة» | marked as al-Ra`d 13:38 | |
+| 459 (pr. 458) | «مصیبت اور ان کو خدائے تعالیٰ سے مشغول کر دے» | kept as printed | probably «مصیبت ان کو…» |
+| 460 (pr. 459) | «انما اموالکم واولادکم فتنة» | marked as al-Taghabun 64:15 | |
+| 460 (pr. 459) | «ایک رئیس نجد کے» with ten sons | indexed under من لا یرحم لا یرحم | al-Aqra` ibn Habis (Bukhari 5997); the sermon's wording differs |
+| 461 (pr. 460) | «لیوث النهار ورهبان اللیل» | indexed under رہبان اللیل لیوث النہار | same saying, order reversed |
+| 462 (pr. 461) | Shah Ismail Shahid «انگوٹھا دکھا دیا» to an Awadh notable | indexed under the existing انگوٹھا story | other volumes tell it of a prince |
+| 463 (pr. 462) | «جناب رسول اللہ صلی اللہ علیہ وسلم کے پس اولاد کے ساتھ» | kept as printed | words seem dropped («کے قدم بقدم۔ پس…») |
+| 465 (pr. 464) | «یہ مثال عباد المکین کی ہے» | kept as printed | probably «عباد الممکنین» (those in تمکین) |
+| 465 (pr. 464) | «ضرور اس کے مکدر ہو جاتا» | kept as printed | «اس سے» intended |
+| 466 (pr. 465) | «یا اسفی علی یوسف وابیضت عیناہ من الحزن فهو کظیم» | marked as Yusuf 12:84; 12:85 and 12:86 also marked | |
+| 467 (pr. 466) | «انا ربکم الاعلیٰ» | marked as al-Nazi`at 79:24 | |
+| 467 (pr. 466) | «جن پر حال غالب تھا ان کو مصیبت میں کلفت محسوس ہوئی بلکہ لذت اور مزہ آیا» | kept as printed | «نہیں» seems dropped («کلفت محسوس نہیں ہوئی») |
+| 467 (pr. 466) | Rumi couplet: «رحمة اللہ ایں انا را در وفا / لعنة اللہ آں انا را در قفا» | kept as printed | elsewhere indexed with آں/ایں swapped; same couplet term used |
+| 468 (pr. 467) | «حق تعالیٰ کی صفت زیادت علوم کو مستحضر کیا جائے» | kept as printed | «زیادت علو» (exaltedness) intended |
+| 469 (pr. 468) | «قل لهم قولا بلیغا» | marked as al-Nisa 4:63 (وقل لهم فی انفسهم قولا بلیغا) | print omits «فی انفسهم»; the slices skip it too |
+| 469 (pr. 468) | «ولهم قلوب لا یفقهون بها» | marked as al-A`raf 7:179 (لهم قلوب لا یفقهون بها) | |
+| 469 (pr. 468) | verse «ان الکلام لفی الفؤاد وانما / جعل اللسان علی الکلام دلیلا» | kept as printed; indexed under the usual علی الفؤاد form | |
+| 472 (pr. 471) | «خدا سے دوسروں کے سامنے روؤ» | kept as printed | sense unclear in print (perhaps «خدا کے سامنے روؤ، دوسروں کے سامنے نہیں») |
+| 473 (pr. 472) | «دیوانے ہو گیا» | kept as printed | probably «دیوانے ہو گئے ہو» |
+| 473 (pr. 472) | companions not letting the Prophet's spittle fall | indexed with a sub-entry naming the Hudaybiya narration (Bukhari 2731) | the sermon does not name the source |
+| 474 (pr. 473) | «فان محمدا قدمات» | «قد مات» | spacing misprint |
+| 474 (pr. 473) | «وما محمد الا رسول … فلن یضر اللہ شیئا» | marked as Al Imran 3:144 | |
+| 475 (pr. 474) | «وما کان لنفس ان تموت الا باذن اللہ کتابا مؤجلا», «انک میت وانهم میتون» | marked as 3:145 and al-Zumar 39:30 | |
+| 475 (pr. 474) | «لم یکن الذین کفروا … فیها کتب قیمة» | marked as al-Bayyina 98:1–3 | |
+| 476 (pr. 475) | «اصیب بمصیبة فلیتعز بمصیبتی» | indexed under من اصیب بمصیبة فلیتعز بمصیبتی | footnote says «بلفظ آخر» (Ibn Majah 1599 has a different wording) |
+| 478 (pr. 477) | «والذین جاهدوا فینا لنهدینهم سبلنا» | marked as al-Ankabut 29:69 | |
+| 479 (pr. 478) | «اس سے اعتراض کرو» | kept as printed | «اعراض» intended (glossing فان تولیتم) |
+| 481 (pr. 480) | asbab al-nuzul of 64:14 (people kept by families from coming to the Prophet) | indexed as a hadith term | Tirmidhi 3317 (Ibn Abbas) |
+| 481 (pr. 480) | «جس پر غصہ متحمل ہونے کے بعد» | kept as printed | probably «محتمل» |
+| 482 (pr. 481) | «مدلول فصی نہیں» | kept as printed | «مدلول نصی» intended |
+| 482 (pr. 481) | «شیطان یتبع شیطانة» | indexed as a hadith term | Abu Dawud 4940, Ibn Majah 3765 |
+| 483 (pr. 482) | «قل بئسما یأمرکم به ایمانکم» | marked as al-Baqara 2:93 | |
+| 484 (pr. 483) | «ومن الناس من یتخذ من دون اللہ اندادا یحبونهم کحب اللہ» | marked as al-Baqara 2:165 | |
+| 484 (pr. 483) | «ولا تعجبک اموالهم ولا اولادهم انما یرید اللہ لیعذبهم بها فی الحیوة الدنیا» | marked as al-Tawba 9:55 (فلا تعجبک) | print mixes 9:55 and 9:85 |
+| 485 (pr. 484) | Rumi line «ہر چہ جز معشوق باشد جملہ سوخت» | kept as printed; indexed under the usual «باقی» form | |
+| 486 (pr. 485) | Ibrahim ibn Adham's son called «سلطان محمود» | kept as printed | named محمود elsewhere too |
+| 487 (pr. 486) | «مفضی کے المضرب ہو کر» | kept as printed | probably «مفضی الی المضرة» |
+| 487 (pr. 486) | «ما هذه التماثیل التی انتم لها عاکفون» | marked as al-Anbiya 21:52 | |
+| 489 (pr. 488) | companion's wife crying «ہائے میرے سردار», angels asking «کیا تو ایسا تھا» | indexed as the Abdullah ibn Rawaha hadith | Bukhari 4267 (his sister, «واجبلاه»); the sermon tells it as «بیوی» |
+| 489 (pr. 488) | «جلال الدین سیوطی نے شرح الصدور میں» | indexed with امام سیوطیؒ and شرح الصدور | |
+| 490 (pr. 489) | «والقلب یزنی وزناه ان یشتهی» | indexed under العینان تزنیان … والقلب یہوی ویتمنی | the sermon's wording is a paraphrase (Bukhari 6243, Muslim 2657) |
+| 490 (pr. 489) | «انا منزلون علی اهل هذه القریة رجزا من السماء بما کانوا یفسقون» | marked as al-Ankabut 29:34 | |
+| 490 (pr. 489) | «مر دلیں تو فوراً لوگوں کو بدگمانی ہوتی ہے» | kept as printed | words seem dropped at the page turn |
+| 494 (pr. 493) | «ومن یوق نفسه (جو شخص اپنے بچے کی حرص سے)» | kept as printed | the gloss «بچے» seems a misprint for «نفس»; «یوق شح نفسه» intended |
+| 495 (pr. 494) | «اضعافا کثیرة» on «دوسرے مقام» | indexed as al-Baqara 2:245 | |
+| 495 (pr. 494) | «جب مفرط کو چھوڑ دو گے» | kept as printed | «حب مفرط» intended |
+| 496 (pr. 495) | «اس میں نہ کہیں وضع ہو جائیں» | kept as printed | «وضع» = deducted |
 | toc | رفع الموانع had no «تمہید» row | added «تمہید» p. 449 | matches the page heading |
-| 495 (pr. 494) | summary «طرز زندگی کا دستور العمل…» printed at the foot of p. 494 | moved to the سیرت صوفی title page (0496.txt) | it belongs to the next sermon |
+| 496 (pr. 495) | summary «طرز زندگی کا دستور العمل…» printed at the foot of p. 494 | moved to the سیرت صوفی title page (0496.txt) | it belongs to the next sermon |
 | 498 (pr. 497) | Arabic of al-Muzzammil printed through «ومهلهم قلیلا» (73:11), label says «آیت ۱ تا نمبر ۸» | marked as 73:1–11 | the label is wrong; the Urdu translation runs further, to 73:14 |
 | 499 (pr. 498) | «یرید اللہ بکم الیسر ولا یرید بکم العسر ولا یکلف اللہ نفسا الا وسعها» | marked as al-Baqara 2:185 and 2:286 | two verses joined in print |
 | 499 (pr. 498) | «یہ امر اور اغلال کہلاتے ہیں» | kept as printed | «اصر و اغلال» intended |
@@ -220,7 +220,7 @@ The owner reviews these and names anything to revert.
 | toc | «توسط کے ضرورت», «توکل کل ضرورت» (سیرت صوفی) | «توسط کی ضرورت», «توکل کی ضرورت» | toc misprints; the page headings read «کی» |
 | toc | سیرت صوفی had no «تمہید» row | added «تمہید» p. 498 | matches the page heading |
 | 222 (pr. 221) | citation «(المائدہ آیت نمبر ۵۴، ۵۵)» for 5:54–56 | «(المائدہ آیت نمبر ۵۴ تا ۵۶)» + editor's note | auto (owner's rule 2026-10-30) |
-| 468 (pr. 467) | «قل لهم قولا بلیغا» (al-Nisa 4:63) | Qur'an words «وقل لهم فی انفسهم قولا بلیغا» + editor's note | auto (owner's rule 2026-10-30) |
+| 469 (pr. 468) | «قل لهم قولا بلیغا» (al-Nisa 4:63) | Qur'an words «وقل لهم فی انفسهم قولا بلیغا» + editor's note | auto (owner's rule 2026-10-30) |
 | 88, 177 | leftover unfilled ayah placeholders (3:200, 2:265) | filled from the mushaf | found by mark_arabic |
 | 21 (pr. 20) | dua «غیر مودع وغیر مستغنی عنہ ربنا» | «ولا مستغنی» + editor's note | hadith slip (Bukhari 5458) |
 | hadith check | other `differs` items (p. 46, 71, 104, 118, 137, 166, 169, 364, 369, 370, 375, 419, 423, 446, 453, 457, 462, 474, 493, 502, 508, 522) | kept as printed | spelling or known variant wordings; p. 169 «لم یر» checked on the scan |
