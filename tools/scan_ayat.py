@@ -317,7 +317,7 @@ def sheets(items, work, height=1560, scale=0.6):
         if item:
             number, page, box = item
             im = Image.open(work / f'{page:04d}.png')
-            strip = im.crop((200, max(0, box[1] - 8), im.width - 90, min(im.height, box[3] + 8)))
+            strip = im.crop((70, max(0, box[1] - 8), im.width - 25, min(im.height, box[3] + 8)))
             strip = strip.resize((int(strip.width * scale), int(strip.height * scale)), Image.LANCZOS)
         if sheet and (item is None or used + strip.height + 3 > height):
             canvas = Image.new('L', (max(s.width for _, s in sheet) + 44, used), 255)
