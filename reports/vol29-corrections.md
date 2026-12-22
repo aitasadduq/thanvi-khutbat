@@ -167,3 +167,4 @@
 | p266 (PDF 267) | Ayah wording | «واسروا قولكم اوجهروا به» | ﴿67:13﴾ «وَاَسِرُّوۡا قَوۡلَـكُمۡ اَوِ اجۡهَرُوۡا بِهٖؕ اِنَّهٗ عَلِيۡمٌۢ بِذَاتِ الصُّدُوۡرِ» | An alif is missing: «اَوِ اجۡهَرُوۡا». Found by the scan check of 2026-12-22, for the owner |
 | p373 (PDF 374) | Ayah transcription | «يتلون كتاب الله» | the book's own words restored | Our copy began early and stopped a word early. Found by the scan check of 2026-12-22 |
 | p422 (PDF 423) | Ayah transcription | «لن تبور» | the book's own words restored | Our copy left out the first word. Found by the scan check of 2026-12-22 |
+| p373 (PDF 374) | Ayah transcription | «يرجون» | the book's own words restored | Our copy had another word of the ayah here. Found by the scan check of 2026-12-22 |
