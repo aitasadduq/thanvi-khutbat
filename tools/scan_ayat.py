@@ -238,7 +238,69 @@ def compare_page(job):
         nth = sum(t.count(texts[i]) for t in texts[:i])
         missing, extra, box, score = check(text, reads, nth, sum(t.count(texts[i]) for t in texts))
         if missing or extra:
-            out.append((page, ref, text, missing, extra, box, score))
+            nth = sum(q == (ref, text) for q in quotes[:i])
+            out.append((page, ref, text, missing, extra, box, score, nth))
+    return out
+
+
+def page_text(vdir, page):
+    """The transcription of one page as letters, and where each ayah mark stands in them."""
+    letters, spots = '', []
+    for path in sorted((vdir / 'page-notes').glob('*.txt')):
+        here = terms = False
+        for line in path.read_text(encoding='utf-8').splitlines():
+            head = re.match(r'=== (\d+)', line)
+            if head:
+                here, terms = int(head[1]) == page, False
+            elif here:
+                if line.startswith('#'):
+                    terms = line.startswith('## terms')
+                if terms:
+                    continue
+                at = 0
+                for m in MARK.finditer(line):
+                    letters += seen_letters(line[at:m.start()])
+                    start = len(letters)
+                    letters += seen_letters(m[2])
+                    spots.append((m[1], m[2], start, len(letters)))
+                    at = m.end()
+                letters += seen_letters(line[at:])
+        if letters:
+            break
+    return letters, spots
+
+
+def by_context(job):
+    """Boxes of badly read quotations of a page, from the Urdu words around them (Urdu OCR model)."""
+    vdir, work, page, wanted = job
+    tsv = work / f'{page:04d}.u2.tsv'
+    if not tsv.exists():
+        best = work.parent / 'tess'
+        model = ['--tessdata-dir', str(best)] if (best / 'urd.traineddata').exists() else []
+        subprocess.run(['tesseract', str(work / f'{page:04d}.png'), str(tsv.with_suffix('')), *model, '-l', 'urd', '--psm', '6',
+                        'tsv'], check=True, stderr=subprocess.DEVNULL, env={**os.environ, 'OMP_THREAD_LIMIT': '1'})
+    letters, owner, boxes = '', [], []
+    with open(tsv, encoding='utf-8', newline='') as f:
+        for r in csv.DictReader(f, delimiter='\t', quoting=csv.QUOTE_NONE):
+            word = seen_letters(r['text'] or '') if r['level'] == '5' else ''
+            if word:
+                letters += word
+                owner += [len(boxes)] * len(word)
+                boxes.append((int(r['top']), int(r['top']) + int(r['height'])))
+    text, spots = page_text(vdir, page)
+    pairs = [(a + k, b + k) for a, b, n in
+             difflib.SequenceMatcher(None, text, letters, autojunk=False).get_matching_blocks() if n >= 3 for k in range(n)]
+    out, used = [], {}
+    for ref, quote, nth in wanted:
+        same = [x for x in spots if x[0] == ref and x[1] == quote]
+        if not same or not pairs:
+            out.append(None)
+            continue
+        _, _, a, b = same[min(nth, len(same) - 1)]
+        before = max((p for p in pairs if p[0] <= a), default=pairs[0])
+        after = min((p for p in pairs if p[0] >= b), default=pairs[-1])
+        y0, y1 = boxes[owner[before[1]]][0], boxes[owner[after[1]]][1]
+        out.append((0, min(y0, y1 - 40), 0, max(y1, y0 + 40)))
     return out
 
 
@@ -285,8 +347,18 @@ def main():
     found = marks(vdir)
     with ProcessPoolExecutor(os.cpu_count()) as pool:
         rows = [r for part in pool.map(compare_page, [(work, p, q) for p, q in found.items()]) for r in part]
+    weak = {}
+    for i, r in enumerate(rows):
+        if r[6] < 0.8 or not r[5]:
+            weak.setdefault(r[0][0], []).append(i)
+    jobs = [(vdir, work, p, [(rows[i][1], rows[i][2], rows[i][7]) for i in ids]) for p, ids in weak.items()]
+    with ProcessPoolExecutor(os.cpu_count()) as pool:
+        for ids, boxes in zip(weak.values(), pool.map(by_context, jobs)):
+            for i, box in zip(ids, boxes):
+                if box:
+                    rows[i] = (*rows[i][:5], box, *rows[i][6:])
     listed, show = [], []
-    for n, (page, ref, text, missing, extra, box, score) in enumerate(rows, 1):
+    for n, (page, ref, text, missing, extra, box, score, _) in enumerate(rows, 1):
         text = plain(text)
         words = text.split()
         if len(words) > 14 and missing:
