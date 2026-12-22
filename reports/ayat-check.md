@@ -1,15 +1,15 @@
 # Ayat checked against Tanzil and Quran.com
 
-9235 ayah marks checked.
+9243 ayah marks checked.
 
-- Tanzil (Uthmani, letters without alif/hamza): 9213 the same, 22 the same words in another spelling, **0 differ**.
-- Quran.com (Indo-Pak, letters with alif): 9235 the same, 0 differ only in ا و ی (hamza seat or spelling; listed below), **0 differ**.
+- Tanzil (Uthmani, letters without alif/hamza): 9221 the same, 22 the same words in another spelling, **0 differ**.
+- Quran.com (Indo-Pak, letters with alif): 9243 the same, 0 differ only in ا و ی (hamza seat or spelling; listed below), **0 differ**.
 
 | volume | ayah marks | Tanzil: differ | Tanzil: spelling only | Quran.com: differ |
 |---|---|---|---|---|
-| Index pilot - 01 dunya o akhiret | 289 | 0 | 0 | 0 |
+| Index pilot - 01 dunya o akhiret | 287 | 0 | 0 | 0 |
 | Vol 02 ilm o amal | 273 | 0 | 0 | 0 |
-| Vol 03 deen o dunya | 268 | 0 | 0 | 0 |
+| Vol 03 deen o dunya | 270 | 0 | 0 | 0 |
 | Vol 04 huqooq o faraiz | 318 | 0 | 0 | 0 |
 | Vol 05 milad un nabi | 310 | 0 | 0 | 0 |
 | Vol 06 nizam e shariat | 379 | 0 | 0 | 0 |
@@ -27,7 +27,7 @@
 | Vol 18 mafasid e gunah | 286 | 0 | 0 | 0 |
 | Vol 19 adab e insaniyat | 216 | 0 | 0 | 0 |
 | Vol 20 huqooq uz zaujain | 198 | 0 | 2 | 0 |
-| Vol 21 tadbeer o tawakkul | 384 | 0 | 0 | 0 |
+| Vol 21 tadbeer o tawakkul | 392 | 0 | 0 | 0 |
 | Vol 22 zikr o fikr | 268 | 0 | 0 | 0 |
 | Vol 23 rah e najat | 250 | 0 | 0 | 0 |
 | Vol 24 maut o hayat | 289 | 0 | 1 | 0 |
