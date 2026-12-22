@@ -140,8 +140,8 @@ Owner's decision: (1) ayat are replaced by verified Qur'an text, (3) Arabic is r
   owner 2026-12-06; cleaned and with the owner's three words in `tools/arabic.py`); Tanzil's text is a second check;
   the hadith collections are the public-domain fawazahmed0 hadith-api. `tools/refresh_ayat.py --write` rewrites
   every ayah mark from the reference text; `tools/verify_ayat.py` checks them.
-  `python3 -I tools/scan_ayat.py "<vol dir>" <pdf> <work dir>` compares the ayat with the scan by OCR and lists the
-  lines to read by eye (needs tesseract with Arabic; about 2 minutes for a volume).
+  `tools/scan_ayat.py` (`ocr`, then `compare`; usage at the top of the file) compares the ayat with the scan by OCR and
+  lists the lines to read by eye.
 - **Markup in page-notes** (use it when transcribing from now on):
   - `﴿9:119|<ayah text>﴾` an ayah or part of one; the text comes from the reference mushaf.
   - `«…»` any other Arabic: hadith, dua, Arabic verse or saying.

@@ -15,7 +15,8 @@ Update the **Status** and **Next steps** sections at the end of every working se
   eye): 379 quotations; new in `reports/vol06-corrections.md` ("scan check of 2026-12-22"): 11 misprints besides
   p. 11, 3 word-spacing slips, 28 places where the book leaves out a word or a leading و/ف that the site shows, 3 where
   the transcription continued the ayah beyond the printed words (pp. 137, 344, 479). **Waiting for the owner:** (a) keep the
-  Qur'an's words or cut those fragments to what is printed, (b) whether to check Vols 1–5 and 7–31 the same way.
+  Qur'an's words or cut those fragments to what is printed. (b) The owner approved checking Vols 1–5 and 7–31 the same way
+  (2026-12-22, in progress; `tools/scan_ayat.py` being extended to several OCR readings, not yet validated).
   When transcribing, type an ayah as the book prints it, and stop where the book stops.
 - **Ayat (2026-12-06): every ayah on the site is now Quran.com's Indo-Pak text** with the owner's three words (rule 10). Volume 32 still not started.
 - **Owner (2026-11-15): finish Volume 31 but do not start Volume 32.**
