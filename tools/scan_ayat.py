@@ -29,7 +29,7 @@ MARK = re.compile(r'﴿([^|﴾]*)\|([^﴾]*)﴾')
 PASSES = ('f2', 'b2', 'f3', 'b3')            # f/b: installed ("fast") or "best" model; 2/3: enlargement
 SIGNS = '\u0610-\u061a\u064b-\u065f\u06d6-\u06dc\u06df-\u06ed\u08d3-\u08ff\u0640\u200b-\u200f\ufeff'
 HAMZA = '\ue000'
-SAME = str.maketrans('كيىےئٮهھةۃآأإٱںڪ', 'کیییییہہہہااااںک'.replace('ں', 'ن'))
+SAME = str.maketrans('كيىےئٮؤهھةۃآأإٱںڪ', 'کیییییوہہہہااااںک'.replace('ں', 'ن'))
 
 
 def plain(text):
@@ -46,6 +46,7 @@ def tokens(word):
     word = re.sub('[ئؤٴ]|[ٮىیي][\u064b-\u0653\u06d6-\u06ed]*[\u0654\u0655]|\u0640[\u064b-\u0653]*[\u0654\u0655]|ء', HAMZA, word)
     word = re.sub('[\u0654\u0655]', HAMZA, word)
     word = re.sub('([ٮىیيو])[\u064b-\u0652]*\u0670', lambda m: '\ue002' if m[1] == 'و' else '\ue001', word)
+    word = re.sub('\u0670[\u06d6-\u06ed]*ٮ', '\ue001', word)
     word = re.sub(f'[{SIGNS}۝ ]', '', word)
     out = []
     for i, c in enumerate(word):
@@ -175,9 +176,13 @@ def check(quote, reads, nth, total):
     q = ''.join(a for t in toks for a, _ in t)
     whole = ''.join(b for t in toks for _, b in t)
     seen = [False] * len(words)
+    without = 0             # readings that have the first word but not its opening و or ف
+    said = {}               # what the readings have where a word was expected
     between, box, score = {}, None, 0          # letters read between two words, unless one reading has none
     for letters, owner, boxes in reads:
-        hits = [m for m in re.finditer(f'(?={"(" + whole + ")"})', letters)]
+        starts = {i for i in range(len(letters)) if i == 0 or owner[i] != owner[i - 1]}
+        loose = words[0][0] not in 'وفبل'       # a first و must begin a word, or it may end the Urdu word before it
+        hits = [m for m in re.finditer(f'(?={whole})', letters) if loose or m.start() in starts]
         if len(hits) >= total:
             return [], '', None, 1.0
         flat, keep = bare(letters)
@@ -203,7 +208,12 @@ def check(quote, reads, nth, total):
             a = keep[max(0, min(a, len(keep) - 1))]
             b = keep[max(0, min(b, len(keep) - 1))]
             zone = letters[max(0, a - 3):b + 5]
-            m = re.search(''.join(p for _, p in t), zone)
+            m = next((m for m in re.finditer(''.join(p for _, p in t), zone)
+                      if i or loose or max(0, a - 3) + m.start() in starts), None)
+            said.setdefault(i, []).append(letters[max(0, a - 1):b + 2])
+            if not i and not m and words[0][0] in 'وف' and any(
+                    max(0, a - 3) + x.start() in starts for x in re.finditer(''.join(p for _, p in t[1:]), zone)):
+                without += 1
             ends.append((max(0, a - 3) + m.start(), max(0, a - 3) + m.end()) if m else None)
             seen[i] = seen[i] or bool(m)
         for i, (x, y) in enumerate(zip(ends, ends[1:])):
@@ -212,19 +222,21 @@ def check(quote, reads, nth, total):
                 between[i] = '' if len(gap) < 2 else between.get(i, gap)
     missing = [plain(w) for w, ok in zip(words, seen) if not ok]
     if missing and missing == [plain(words[0])] and not seen[0]:
-        missing = ['^' + missing[0]]
+        missing = ['opening ' + words[0][0]] if without >= 2 else ['^' + missing[0]]
+    elif missing:
+        missing = [f'{w} ({" ".join(dict.fromkeys(said.get(i, [])))})'
+                   for i, w in ((i, plain(w)) for i, w in enumerate(words) if not seen[i])]
     return missing, ' '.join(f'{plain(words[i])}+{g}' for i, g in sorted(between.items()) if g), box, score
 
 
 def compare_page(job):
     work, page, quotes = job
     reads = readings(work, page[0])
-    out, used = [], {}
-    texts = [t for _, t in quotes]
-    for ref, text in quotes:
-        nth = used.get(text, 0)
-        used[text] = nth + 1
-        missing, extra, box, score = check(text, reads, nth, texts.count(text))
+    out = []
+    texts = [' '.join(re.sub(f'[{SIGNS}\u0670۝]', '', t).split()) for _, t in quotes]
+    for i, (ref, text) in enumerate(quotes):
+        nth = sum(t.count(texts[i]) for t in texts[:i])
+        missing, extra, box, score = check(text, reads, nth, sum(t.count(texts[i]) for t in texts))
         if missing or extra:
             out.append((page, ref, text, missing, extra, box, score))
     return out
@@ -281,11 +293,11 @@ def main():
             text = f'({len(words)} words)'
         print(f'{n}. {page[0]}|p{page[1]} {ref} [{score:.2f}] {text} >> {" / ".join(missing)}{" EXTRA " + extra if extra else ""}')
         listed.append({'n': n, 'pdf': page[0], 'printed': page[1], 'ref': ref, 'missing': missing, 'box': box, 'text': text})
-        if box:
+        if box and not (missing and missing[0].startswith('opening') and not extra):
             show.append((n, page[0], box))
     (work / 'list.json').write_text(json.dumps(listed, ensure_ascii=False), encoding='utf-8')
     print(f'\n{sum(map(len, found.values()))} ayah marks on {len(found)} pages; {len(rows)} to look at, '
-          f'{sheets(show, work)} sheets, {len(rows) - len(show)} not found on the page')
+          f'{sheets(show, work)} sheets, {sum(not r[5] for r in rows)} not found on the page')
 
 
 if __name__ == '__main__':
