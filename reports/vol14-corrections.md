@@ -31,3 +31,10 @@
 | 205 | 48:2 written with «ذَنۭۡ بِكَ» split, so the Arabic check read it as a different wording | the two parts joined («ذَنۭۡبِكَ») and the ayah kept as 48:2 | a spacing slip in the copied ayah text |
 | 305 | 28:76 «مَا٘ اِنَّ» split | joined («مَا٘اِنَّ») as in the reference | a spacing slip in the copied ayah text |
 | hadith check | 3 differs: p205 (the ayah above, now fixed), p353 colophon «تم بحمد اللہ الذی بنعمتہ تتم الصالحات» | colophon kept as printed | it is the book's closing line, not a hadith quotation |
+| p30 (PDF 31) | Ayah wording | «خلق سموات وارض فى ستة ايام» | ﴿7:54﴾ «خَلَقَ السَّمٰوٰتِ وَالۡاَرۡضَ فِىۡ سِتَّةِ اَيَّامٍ» | «ال» is missing in السَّمٰوٰتِ and الۡاَرۡضَ. Found by the scan check of 2026-12-22, for the owner |
+| p99 (PDF 100) | Ayah wording | «ان الظن لا يغنى من الحق شيئا» | ﴿53:28﴾ «وَاِنَّ الظَّنَّ لَا يُغۡنِىۡ مِنَ الۡحَـقِّ شَيۡـًٔـاۚ» | Not a misprint: without the و these are exactly the words of 10:36, so the reference could be changed to 10:36 (also on pp. 100 and 104). Found by the scan check of 2026-12-22, for the owner |
+| p191 (PDF 192) | Ayah wording | «هو الذى اسبغ عليكم نعمه ظاهرة وباطنة» | ﴿31:20﴾ «وَاَسۡبَغَ عَلَيۡكُمۡ نِعَمَهٗ ظَاهِرَةً وَّبَاطِنَةًؕ» | «هو الذى اسبغ» for «وَاَسۡبَغَ». Found by the scan check of 2026-12-22, for the owner |
+| p219 (PDF 220) | Ayah transcription | «ان بعض الظن اثم» | the book's own words restored | «اِنَّ» was missing in our transcription; added. Found by the scan check of 2026-12-22 |
+| p249 (PDF 250) | Ayah wording | «فليتنا فس المتنا فسون» | ﴿83:26﴾ «فَلۡيَتَنَافَسِ الۡمُتَنــَافِسُوۡنَؕ» | Both words broken in two. Found by the scan check of 2026-12-22, for the owner |
+| p329 (PDF 330) | Ayah wording | «لا ضير انا الى ربنا لمنقلبون (second place)» | ﴿26:50﴾ «لَا ضَيۡرَؗ اِنَّاۤ اِلٰى رَبِّنَا مُنۡقَلِبُوۡنَۚ» | ل added in مُنۡقَلِبُوۡنَ (43:14 has «لَمُنۡقَلِبُوۡنَ»). Found by the scan check of 2026-12-22, for the owner |
+| p375 (PDF 376) | Ayah wording | «فيضاعف له اضعافا كثيرة» | ﴿2:245﴾ «فَيُضٰعِفَهٗ لَهٗۤ اَضۡعَافًا كَثِيۡرَةًؕ» | ہ is missing in فَيُضٰعِفَهٗ. Found by the scan check of 2026-12-22, for the owner |
