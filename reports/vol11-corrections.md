@@ -235,3 +235,5 @@ The owner reviews these and names anything to revert.
 | p492 (PDF 493) | Ayah wording | «فاتقوا الله حق تقاته» | ﴿3:102﴾ «اتَّقُوا اللّٰهَ حَقَّ تُقٰتِهٖ» | ف added (second place on the page). Found by the scan check of 2026-12-22, for the owner |
 | p501 (PDF 502) | Ayah wording | «منهم ظالم لنفسه ومقتصد ومنهم سابق بالخيرات» | ﴿35:32﴾ «فَمِنۡهُمۡ ظَالِمٌ لِّنَفۡسِهٖۚ وَمِنۡهُمۡ مُّقۡتَصِدٌۚ وَمِنۡهُمۡ سَابِقٌۢ بِالۡخَيۡرٰتِ» | «وَمِنۡهُمۡ» is missing before مُّقۡتَصِدٌ (and the opening ف). Found by the scan check of 2026-12-22, for the owner |
 | p524 (PDF 525) | Ayah wording | «وتبتل اليه تتبيلا» | ﴿73:8﴾ «وَتَبَتَّلۡ اِلَيۡهِ تَبۡتِيۡلًاؕ» | Misprint: تتبيلا for تَبۡتِيۡلًا (dots exchanged). Found by the scan check of 2026-12-22, for the owner |
+| p167 (PDF 168) | Ayah transcription | «فمن اضطر فى مخمصة» | the book's own words restored | Our text had left «فَمَنِ» out of the quotation; restored. Found by the scan check of 2026-12-22 |
+| p313 (PDF 314) | Ayah transcription | «سيئة مثلها» | the book's own words restored | Our text had left «سَيِّئَةٌ» out of the quotation; restored. Found by the scan check of 2026-12-22 |

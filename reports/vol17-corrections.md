@@ -33,3 +33,5 @@ Applied under the owner's rule (PLAN §2). Each row: page (PDF; printed), kind, 
 | p77 (PDF 78) | Ayah wording | «والله غنى» | ﴿2:267﴾ «وَاعۡلَمُوۡۤا اَنَّ اللّٰهَ غَنِىٌّ» | «وَاعۡلَمُوۡۤا اَنَّ اللّٰهَ غَنِىٌّ» is printed as «والله غنى». Found by the scan check of 2026-12-22, for the owner |
 | p111 (PDF 112) | Ayah wording | «فاتقوا الله حق تقته» | ﴿3:102﴾ «اتَّقُوا اللّٰهَ حَقَّ تُقٰتِهٖ» | ف added. Found by the scan check of 2026-12-22, for the owner |
 | p325 (PDF 326) | Ayah transcription | «هل يستوى الذين يعلمون …» | the book's own words restored | Our text had left out «هَلۡ»; restored. Found by the scan check of 2026-12-22 |
+| p74 (PDF 75) | Ayah transcription | «يبنى انى ارى فى المنام» | the book's own words restored | Our text had stopped at «اَرٰى»; restored. Found by the scan check of 2026-12-22 |
+| p87 (PDF 88) | Ayah transcription | «لتكبروا الله على ما هداكم» | the book's own words restored | Our text had stopped at «اللّٰهَ»; restored. Found by the scan check of 2026-12-22 |
