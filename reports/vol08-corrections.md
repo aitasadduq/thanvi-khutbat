@@ -34,3 +34,7 @@ file after the work and names anything to revert.
 ## Hadith check (end of volume)
 
 `reports/vol08-hadith-check.md`: 13 "differs" items, all reviewed. Every one is the book's own wording or a known variant reading (missing و at the start, «لجہلا» for «جہلا», «من این… واین» for «وفیم», «تحول بہ» for «یحول», «ولا تخرجہ من الایمان» for «ولا تخرجہ من الاسلام», shortened quotations). None is a reading error, so all are **kept as printed** (rule 14).
+| p142 (PDF 143) | Ayah wording | «فليضحكزا» | ﴿9:82﴾ «فَلۡيَـضۡحَكُوۡا قَلِيۡلاً وَّلۡيَبۡكُوۡا كَثِيۡرًاۚ» | Misprint: ز for و (the first of the two places on the page). Found by the scan check of 2026-12-22, for the owner |
+| p174 (PDF 175) | Ayah wording | «والشمس والضحها» | ﴿91:1﴾ «وَالشَّمۡسِ وَضُحٰٮهَاࣕۙ» | Misprint: a stray ال, والضحها for وَضُحٰٮهَا. Found by the scan check of 2026-12-22, for the owner |
+| p236 (PDF 237) | Ayah wording | «… ولا تعد عينك عنهم تريد …» | ﴿18:28﴾ «وَاصۡبِرۡ نَـفۡسَكَ مَعَ الَّذِيۡنَ يَدۡعُوۡنَ رَبَّهُمۡ بِالۡغَدٰوةِ وَالۡعَشِىِّ … هَوٰٮهُ وَكَانَ اَمۡرُهٗ فُرُطًا» | The alif of عَيۡنٰكَ is missing. Found by the scan check of 2026-12-22, for the owner |
+| p420 (PDF 421) | Ayah wording | «الحسنة بعشرة امثالها» | ﴿6:160﴾ «مَنۡ جَآءَ بِالۡحَسَنَةِ فَلَهٗ عَشۡرُ اَمۡثَالِهَاۚ» | The book paraphrases the ayah; these are not its words. Found by the scan check of 2026-12-22, for the owner |
