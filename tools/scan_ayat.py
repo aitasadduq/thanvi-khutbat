@@ -26,7 +26,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 MARK = re.compile(r'﴿([^|﴾]*)\|([^﴾]*)﴾')
-PASSES = ('f2', 'b2', 'f3', 'b3')            # f/b: installed ("fast") or "best" model; 2/3: enlargement
+PASSES = tuple(os.environ.get('SCAN_PASSES', 'f2 b2 f3 b3').split())   # f/b: installed ("fast") or "best" model; 2/3: enlargement
 SIGNS = '\u0610-\u061a\u064b-\u065f\u06d6-\u06dc\u06df-\u06ed\u08d3-\u08ff\u0640\u200b-\u200f\ufeff'
 HAMZA = '\ue000'
 SAME = str.maketrans('كيىےئٮؤهھةۃآأإٱںڪ', 'کیییییوہہہہااااںک'.replace('ں', 'ن'))
@@ -275,9 +275,7 @@ def by_context(job):
     vdir, work, page, wanted = job
     tsv = work / f'{page:04d}.u2.tsv'
     if not tsv.exists():
-        best = work.parent / 'tess'
-        model = ['--tessdata-dir', str(best)] if (best / 'urd.traineddata').exists() else []
-        subprocess.run(['tesseract', str(work / f'{page:04d}.png'), str(tsv.with_suffix('')), *model, '-l', 'urd', '--psm', '6',
+        subprocess.run(['tesseract', str(work / f'{page:04d}.png'), str(tsv.with_suffix('')), '-l', 'urd', '--psm', '6',
                         'tsv'], check=True, stderr=subprocess.DEVNULL, env={**os.environ, 'OMP_THREAD_LIMIT': '1'})
     letters, owner, boxes = '', [], []
     with open(tsv, encoding='utf-8', newline='') as f:
