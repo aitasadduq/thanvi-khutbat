@@ -661,6 +661,19 @@ def saved_decisions(volume):
     return out
 
 
+def same_ayah_words(a, b):
+    """True when two spellings of an ayah have the same words: hamza seats, marks and spacing set aside."""
+    from arabic import norm
+    def letters(text):
+        text = re.sub('[\u200b-\u200f\ufeff۝]', '', text)
+        # a yā or wāw that only carries a hamza (اولٰٓٮِٕك, يـَٔـ is a tatweel seat and stays)
+        text = re.sub('[يىیٮو][\u064b-\u065f\u0670\u06d6-\u06ed]*[\u0654\u0655]', '', text)
+        return re.sub('[\\sٴ]', '', norm(re.sub('[ئؤ]', '', text)))
+    # بَنٰهَا / بَنٰىهَا: the silent yā under a small alif
+    silent = lambda text: re.sub('\u0670[يىیٮ]', '\u0670', text)
+    return letters(a) == letters(b) or letters(silent(a)) == letters(silent(b))
+
+
 def hadith_entries(reports, volume):
     """{(page, skeleton): (category, collection reference)} from the volume's hadith-check report."""
     out = {}
@@ -793,6 +806,22 @@ def parse_quran(path, volume, reports):
         item['help'] = help_text
         item['arabic'] = True
         item['status'] = status
+        if kind == 'QURAN' and same_ayah_words(original, corrected):
+            # the same words in another spelling (hamza seat, marks): one box, with the ayah as the site has it
+            if volume_text is None:
+                volume_text = VolumeText(volume)
+                volume_text.load()
+            marks = re.findall(r'﴿[^|﴾]*\|([^﴾]*)﴾', volume_text.pages.get(page, ''))
+            item['readonly'] = True
+            item['shown'] = next((t for t in marks if same_ayah_words(t, original)), corrected)
+            item['boxtitle'] = 'The ayah as it stands on the site'
+            item['category'] = "Qur'an — no change of words"
+            item['help'] = ('You do not have to decide anything here. The words transcribed from the book and the words of '
+                            'the Qur\'an are the same; only the typing was made standard (vowel marks, the seat of a '
+                            'hamza, ayah-end signs). The box shows the Qur\'an text now on the site. If the scan prints '
+                            'a different word, the transcription missed a misprint: press Reject and tell Claude.')
+            if status == 'unreviewed':
+                item['status'] = 'info'
         if kind in ('ARABIC', 'KEPT'):
             # nothing was changed: show the words once, not as a "correction" identical to them
             item['readonly'] = True
@@ -800,6 +829,7 @@ def parse_quran(path, volume, reports):
             if kind == 'ARABIC':
                 if hadiths is None:
                     hadiths = hadith_entries(reports, volume)
+                if volume_text is None:
                     volume_text = VolumeText(volume)
                     volume_text.load()
                 hadith = hadiths.get((page, skeleton(original)))
@@ -981,7 +1011,7 @@ class ReportStore:
             elif report == 'quran' and item['category'] in QURAN_DECISION_KINDS:
                 self.save_decision(volume, item, status, edited, ref)
             else:
-                edit = '' if same_text(edited, item['corrected']) and item['status'] == 'unreviewed' else edited
+                edit = '' if same_text(edited, item['corrected']) and item['status'] in ('unreviewed', 'info') else edited
                 key = skeleton(item['original'])
                 tsv_replace(review_file(self.reports, volume), REVIEW_HEADER,
                             lambda row: row[:3] == [report, str(item['printed_page']), key],
@@ -1073,7 +1103,7 @@ function tokens(s){return s.match(/\s+|[^\s]+/g)||[]}
 // no alif or hamza. Used for the Qur'an report so that a word written with other marks (ْ for ۡ, ى for ي)
 // is not shown as changed.
 const FOLD={'ك':'ک','ي':'ی','ى':'ی','ه':'ہ','ة':'ہ','ۃ':'ہ','ۂ':'ہ','ھ':'ہ','أ':'','إ':'','ٱ':'','آ':'','ا':'','ء':'','ؤ':'و','ئ':'ی','ۓ':'ے','ٰ':''};
-function skeleton(s){return s.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u08D3-\u08FF\u0640\u200c-\u200f"'“”‘’«»()\[\]{}،,.:؛!؟?\-۔﴿﴾۝]/g,'').replace(/./g,c=>c in FOLD?FOLD[c]:c)}
+function skeleton(s){return s.replace(/[\u200b\ufeffئؤ]/g,'').replace(/[يىیٮو][\u064B-\u065F\u0670\u06D6-\u06ED]*[\u0654\u0655]/g,'').replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u08D3-\u08FF\u0640\u200c-\u200f"'“”‘’«»()\[\]{}،,.:؛!؟?\-۔﴿﴾۝]/g,'').replace(/./g,c=>c in FOLD?FOLD[c]:c)}
 let letterDiff=false;
 function diff(oldText,newText){
  const a=tokens(oldText),b=tokens(newText),m=a.length,n=b.length;
@@ -1125,7 +1155,7 @@ function render(){
  if(!items.length){$('itemtitle').textContent='No item';$('badge').textContent='';$('original').textContent='';$('corrected').textContent='';$('note').textContent='';$('pdftitle').textContent='PDF page';$('pdfview').innerHTML='<div class="empty">No report item selected.</div>';return}
  const item=items[position];
  $('itemtitle').textContent=item.category+' · '+item.page_label+' · '+REPORT_LABEL[item.report];
- $('badge').textContent=item.status;$('badge').className='badge '+item.status;
+ $('badge').textContent=item.status==='info'?'no decision needed':item.status;$('badge').className='badge '+item.status;
  chosenRef=item.ref||null;letterDiff=item.report==='quran';
  $('help').textContent=item.help||'';
  $('note').replaceChildren(...(item.note||'').split('\n').filter(Boolean).map(line=>{const d=document.createElement('div');d.dir='auto';d.textContent=line;return d}));
@@ -1133,8 +1163,8 @@ function render(){
  for(const id of ['original','corrected']){$(id).classList.toggle('arabic',!!item.arabic);$(id).dir=item.arabic?'rtl':'auto'}
  renderAlternatives(item);
  $('correctedpanel').hidden=!!item.readonly;$('removedlegend').hidden=!!item.readonly;
- $('originaltitle').textContent=item.readonly?'Book’s words (as transcribed) — unchanged':'Book’s words (as transcribed)';
- $('original').innerHTML=diffHtml(item.original,item.corrected,'old');
+ $('originaltitle').textContent=item.boxtitle||(item.readonly?'Book’s words (as transcribed) — unchanged':'Book’s words (as transcribed)');
+ if(item.shown)$('original').textContent=item.shown;else $('original').innerHTML=diffHtml(item.original,item.corrected,'old');
  $('corrected').innerHTML=diffHtml(item.original,item.corrected,'new');
  for(const id of ['original','corrected']){const pane=$(id),mark=pane.querySelector('mark');if(mark)requestAnimationFrame(()=>{pane.scrollTop+=mark.getBoundingClientRect().top-pane.getBoundingClientRect().top-pane.clientHeight/2})}
  if(item.pdf_page){
