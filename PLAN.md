@@ -11,18 +11,22 @@ Update the **Status** and **Next steps** sections at the end of every working se
 - **Ayat checked against the scans (2026-12-22, all of Vols 1–31):** the transcription had typed the Qur'an's words in
   places where the book prints something else, unreported (`mark_arabic.py` compares the *transcription*, not the scan, so
   "DIFFERS 0" does not prove the book has no misprinted ayat). Every quotation was compared with the scan by OCR
-  (`tools/scan_ayat.py`, `tools/scan_cut.py`) and each doubtful line read by eye. Results: Vols 1–5 and 7–31 in
-  `reports/ayat-scan-summary.md` (made from `reports/ayat-scan-findings.tsv`) and in each `reports/volNN-corrections.md`:
-  149 misprints or different wordings, 5 notes (the words are exactly another ayah's), 33 spacing/missing-alif slips, 471
-  quotations that leave out the opening و/ف or a word, 75 slips of our own copy (**corrected**). Vol 6: "scan check of
-  2026-12-22" in its report (11 misprints besides p. 11, 3 spacing slips, 29 left-out words). Limits: letters only (vowel
-  marks and hamza seats not checked); quotations the OCR confirmed in full were not read by eye.
+  (`tools/scan_ayat.py`, `tools/scan_cut.py`) and each doubtful line read by eye. Results (all 31 volumes) in
+  `reports/ayat-scan-summary.md`, made from `reports/ayat-scan-findings.tsv`: 159 misprints or different wordings, 36
+  spacing/missing-alif slips, 470 quotations (+29 in Vol 6's report) that leave out an opening و/ف or a word, 78 slips of
+  our own copy (**corrected**), 8 references changed. Limits: letters only (vowel marks and hamza seats not checked);
+  quotations the OCR confirmed in full were not read by eye.
   Also fixed: page numbers in Vols 11 (450–494), 14 (65–80) and 29 (a missing page header), ayat split over a page break
   (Vols 3, 21, 26), text of Vol 20 pp. 203/204. Ayah wording on the site was not changed for the book's misprints.
   **Owner (2026-12-23): keep the Qur'an's full words** where the book leaves out an opening و/ف (or a word); the site
   stays as it is there and the omission is only reported. Applies to all volumes.
-  **Waiting for the owner:** (a) cut the 3 Vol 6 continuations (pp. 137, 344, 479) as was done for such cases in the other
-  volumes; (b) the 5 notes: change the reference to the other ayah? Vols 14 p. 99, 15 pp. 45 and 343, 19 pp. 142 and 297.
+  **Owner (2026-12-23): fixed both open points.** Vol 6 pp. 137 and 344 cut to what is printed; p. 479 was *not* cut: the
+  book prints the ayah in two pieces with the translation between, now set that way. References changed to the ayah whose
+  exact words are printed: 53:28 → 10:36 (Vol 14 pp. 99 second place, 100, 104 twice; Vol 15 p. 343), 14:10 → 36:15
+  (Vol 15 p. 45), 25:43 → 45:23 (Vol 19 p. 142), 2:62 → 10:62 (Vol 19 p. 297), with their index terms.
+  **Waiting for the owner:** the review of these in the review tool (Volume "All volumes", Report "Ayat scan check": 281
+  entries, the 11 fixes first). Decisions are saved in `reports/volNN-review.tsv` (report `scan`); then apply the
+  rejected or edited ones by hand.
   When transcribing, type an ayah as the book prints it and stop where the book stops, but keep an opening و/ف that the
   book leaves out, and report it.
 - **Ayat (2026-12-06): every ayah on the site is now Quran.com's Indo-Pak text** with the owner's three words (rule 10). Volume 32 still not started.

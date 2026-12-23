@@ -1,9 +1,9 @@
-# Ayat in the book that differ from the Qur'an (scan check, Volumes 1–5 and 7–31)
+# Ayat in the book that differ from the Qur'an (scan check, Volumes 1–31)
 
-Every row is also in that volume's own corrections report; Volume 6 is in `vol06-corrections.md` ("scan check of 2026-12-22").
+Review them with `python3 -I tools/review_reports.py`: Volume "All volumes", Report "Ayat scan check". Left-out openings are listed only here (for Volume 6 in `vol06-corrections.md`): the owner decided on 2026-12-23 that the site keeps the full words.
 The site shows the correct Qur'an text in all of these places. Page numbers are the printed ones.
 
-Totals: 149 misprints or different wordings, 5 notes where the words are exactly another ayah's, 33 spacing or missing-alif slips, 471 quotations that leave out the opening و/ف (or a word), 75 slips in our own copy, corrected.
+Totals: 159 misprints or different wordings, 8 references changed to the ayah whose exact words the book prints, 36 spacing or missing-alif slips, 470 quotations that leave out the opening و/ف (or a word), 78 slips in our own copy, corrected.
 
 Made from `ayat-scan-findings.tsv`.
 
@@ -70,6 +70,27 @@ Opening left out: p. 17 (17:24, و), p. 17 (17:24, و), p. 44 (2:114, و), p. 65
 
 Opening left out: p. 16 (4:171, و), p. 109 (2:43, و), p. 222 (20:114, و), p. 268 (30:14, و)
 
+## Volume 6
+
+11 misprints, 3 spacing slips, 0 left-out openings, 3 of our own slips corrected
+
+| Page | Ayah | The book prints | What differs | Kind |
+|---|---|---|---|---|
+| 44 | 45:16-17 | … علی العلمین وآتینہم من الامر فما اختلفوا … | Misprint: the word بَيِّنٰتٍ is missing after وَاٰتَيۡنٰهُمۡ | misprint |
+| 65 | 22:78 | هو اجبتاكم | Misprint: اجبتاكم for اجتباكم (letters in the wrong order) | misprint |
+| 156 | 12:108 | قل هذا سبيلى ادعو الى الله | Misprint: هذا for هٰذِهٖ, and the alif of اَدۡعُوۡا dropped | misprint |
+| 176 | 18:109 | قل لو كان البحر مدادا لكمات ربى … | Misprint: لكمات for لِّـكَلِمٰتِ; the same word is right later in the line | misprint |
+| 247 | 12:32 | هذا الذى لمتننى فيه | Misprint: هذا for فَذٰلِكُنَّ (perhaps the author quoting from memory) | misprint |
+| 255 | 3:103-107 | … واذكرو انعمة الله … | Misprint: word-spacing slip: the alif of وَاذۡكُرُوۡا is printed with the next word | spacing |
+| 258 | 83:26 | وفيه فليتنافس المتسنافسون | Misprint: وفيه for وَفِىۡ ذٰلِكَ, and an extra س in الۡمُتَنَافِسُوۡنَ. Lower on the page the book has «وعنہ فلیتنافس المتنافسون», which is no ayah and is kept as printed | misprint |
+| 318 | 18:6 | فعلك باخع نفسك على اثارهم … | Misprint: فعلك for فَلَعَلَّكَ | misprint |
+| 342 | 3:102-109 | … وما الله يريد ظلما للمالمين … | Misprint: للمالمين for لِّلۡعٰلَمِيۡنَ | misprint |
+| 375 | 4:82 | … لوجد و افيه اختلافا كثيرا | Misprint: word-spacing slip in لَوَجَدُوۡا فِيۡهِ | spacing |
+| 393 | 47:37 | ان يسئلكموها فيحفكم تبخلو ويخرج اضغانكم | Misprint: the alif of تَبۡخَلُوۡا is missing; it is right lower on the page | misprint |
+| 452 | 2:34 | واذ قلنا للملآئكة اسجدو الأدم … | Misprint: word-spacing slip in اسۡجُدُوۡا لِاٰدَمَ | spacing |
+| 470 | 2:185 | والتكملوا | Misprint: والتكملوا for وَلِتُکۡمِلُوا (an extra alif) | misprint |
+| 470 | 2:185 | والتكبروا الله | Misprint: والتكبروا for وَلِتُکَبِّرُوا (an extra alif) | misprint |
+
 ## Volume 7
 
 10 misprints, 2 spacing slips, 27 left-out openings, 0 of our own slips corrected
@@ -93,13 +114,12 @@ Opening left out: p. 28 (19:65, ف), p. 29 (28:77, و), p. 38 (19:65, و), p. 52
 
 ## Volume 8
 
-4 misprints, 0 spacing slips, 12 left-out openings, 0 of our own slips corrected
+3 misprints, 0 spacing slips, 12 left-out openings, 0 of our own slips corrected
 
 | Page | Ayah | The book prints | What differs | Kind |
 |---|---|---|---|---|
 | 142 | 9:82 | فليضحكزا | Misprint: ز for و (the first of the two places on the page) | misprint |
 | 174 | 91:1 | والشمس والضحها | Misprint: a stray ال, والضحها for وَضُحٰٮهَا | misprint |
-| 236 | 18:28 | … ولا تعد عينك عنهم تريد … | The alif of عَيۡنٰكَ is missing | misprint |
 | 420 | 6:160 | الحسنة بعشرة امثالها | The book paraphrases the ayah; these are not its words | misprint |
 
 Opening left out: p. 28 (2:275, و), p. 51 (63:7, و), p. 124 (22:78, و), p. 125 (7:157, و), p. 139 (2:275, و), p. 216 (23:60, و), p. 231 (6:88, و), p. 232 (20:121, و), p. 259 (2:195, و), p. 388 (47:37, ان), p. 442 (18:29, و), p. 450 (9:109, و)
@@ -192,18 +212,21 @@ Opening left out: p. 17 (3:186, و), p. 25 (41:33, و), p. 50 (12:76, و), p. 72
 
 ## Volume 14
 
-4 misprints, 1 spacing slips, 12 left-out openings, 1 of our own slips corrected
+4 misprints, 1 spacing slips, 11 left-out openings, 1 of our own slips corrected
 
 | Page | Ayah | The book prints | What differs | Kind |
 |---|---|---|---|---|
 | 30 | 7:54 | خلق سموات وارض فى ستة ايام | «ال» is missing in السَّمٰوٰتِ and الۡاَرۡضَ | misprint |
-| 99 | 53:28 | ان الظن لا يغنى من الحق شيئا | Not a misprint: without the و these are exactly the words of 10:36, so the reference could be changed to 10:36 (also on pp. 100 and 104) | note |
+| 99 | 10:36 | ان الظن لا يغنى من الحق شيئا | The book's words are exactly those of 10:36 (our copy had 53:28); reference changed on the owner's decision of 2026-12-23 | reference changed |
+| 100 | 10:36 | ان الظن لا يغنى من الحق شيئا | The book's words are exactly those of 10:36 (our copy had 53:28); reference changed on the owner's decision of 2026-12-23 | reference changed |
+| 104 | 10:36 | ان الظن لا يغنى من الحق شيئا | The book's words are exactly those of 10:36 (our copy had 53:28); reference changed on the owner's decision of 2026-12-23 | reference changed |
+| 104 | 10:36 | ان الظن لا يغنى من الحق شيئا | The book's words are exactly those of 10:36 (our copy had 53:28); reference changed on the owner's decision of 2026-12-23 | reference changed |
 | 191 | 31:20 | هو الذى اسبغ عليكم نعمه ظاهرة وباطنة | «هو الذى اسبغ» for «وَاَسۡبَغَ» | misprint |
 | 249 | 83:26 | فليتنا فس المتنا فسون | Both words broken in two | spacing |
 | 329 | 26:50 | لا ضير انا الى ربنا لمنقلبون (second place) | ل added in مُنۡقَلِبُوۡنَ (43:14 has «لَمُنۡقَلِبُوۡنَ») | misprint |
 | 375 | 2:245 | فيضاعف له اضعافا كثيرة | ہ is missing in فَيُضٰعِفَهٗ | misprint |
 
-Opening left out: p. 18 (2:126, و), p. 87 (9:119, و), p. 100 (53:28, و), p. 107 (3:144, افا), p. 130 (72:28, و), p. 144 (2:261, و), p. 145 (39:10, انما), p. 178 (4:29, و), p. 199 (2:154, و), p. 235 (16:96, و), p. 238 (16:96, و), p. 284 (26:226, و)
+Opening left out: p. 18 (2:126, و), p. 87 (9:119, و), p. 107 (3:144, افا), p. 130 (72:28, و), p. 144 (2:261, و), p. 145 (39:10, انما), p. 178 (4:29, و), p. 199 (2:154, و), p. 235 (16:96, و), p. 238 (16:96, و), p. 284 (26:226, و)
 
 ## Volume 15
 
@@ -212,7 +235,7 @@ Opening left out: p. 18 (2:126, و), p. 87 (9:119, و), p. 100 (53:28, و), p. 1
 | Page | Ayah | The book prints | What differs | Kind |
 |---|---|---|---|---|
 | 29 | 9:62 | يحلفون لكم | بِاللّٰهِ is missing | misprint |
-| 45 | 14:10 | ما انتم الا بشر مثلنا | Not a misprint: these are the words of 36:15 («مَاۤ اَنۡتُمۡ اِلَّا بَشَرٌ مِّثۡلُنَا»); the site has 14:10, so the reference could be changed to 36:15 | note |
+| 45 | 36:15 | ما انتم الا بشر مثلنا | The book's words are exactly those of 36:15 (our copy had 14:10); reference changed on the owner's decision of 2026-12-23 | reference changed |
 | 145 | 20:44 | وقولا له قولا لينا … | و for ف in فَقُوۡلَا | misprint |
 | 218 | 2:38 | قال اهبطوا منها جميعا … | «قال» for «قُلۡنَا» | misprint |
 | 267 | 7:94-95 | … حتى عفو وقالوا … | The final alif of عَفَوۡا is missing | spacing |
@@ -220,7 +243,7 @@ Opening left out: p. 18 (2:126, و), p. 87 (9:119, و), p. 100 (53:28, و), p. 1
 | 313 | 7:55 | … انه لا يجب المعتدين | Misprint: يجب for يُحِبُّ | misprint |
 | 332 | 5:6 | ولعلكم تشكرون | و added | misprint |
 | 339 | 26:3 | فلعلك باخع نفسك الا يكونوا مؤمنين | ف added (18:6 has فَلَعَلَّكَ) | misprint |
-| 343 | 53:28 | ان الظن لا يغنى من الحق شيئا | Not a misprint: without the و these are exactly the words of 10:36, so the reference could be changed to 10:36 | note |
+| 343 | 10:36 | ان الظن لا يغنى من الحق شيئا | The book's words are exactly those of 10:36 (our copy had 53:28); reference changed on the owner's decision of 2026-12-23 | reference changed |
 | 437 | 4:69 | اولئك الذين انعم الله عليهم … | «فَاُولٰٓٮِٕكَ مَعَ» is printed as «اولئك» («مع» missing) | misprint |
 | 444 | 23:60 | … ما اتو وقلوبهم وجلة … | The final alif of اٰتَوا is missing | spacing |
 
@@ -275,11 +298,11 @@ Opening left out: p. 25 (42:30, و), p. 32 (29:65, ف), p. 40 (6:120, و), p. 44
 
 | Page | Ayah | The book prints | What differs | Kind |
 |---|---|---|---|---|
-| 142 | 25:43 | افرءيت من اتخذ الهه هواه | Not a misprint: with the ف these are exactly the words of 45:23 («اَفَرَءَيۡتَ مَنِ اتَّخَذَ اِلٰهَهٗ هَوٰٮهُ»), so the reference could be changed to 45:23 | note |
+| 142 | 45:23 | افرءيت من اتخذ الهه هواه | The book's words are exactly those of 45:23 (our copy had 25:43); reference changed on the owner's decision of 2026-12-23 | reference changed |
 | 150 | 7:96 | ولو انهم امنوا واتقوا لفتحنا عليهم بركت … | «انهم» for «اَنَّ اَهۡلَ الۡقُرٰٓى» | misprint |
 | 165 | 29:34 | … بما كانو يفسقون | The final alif of كَانُوۡا is missing | spacing |
 | 202 | 20:14 | انى انا الله لا اله الا انا | «انى» for «اِنَّنِىۡۤ» | misprint |
-| 297 | 2:62 | لا خوف عليهم ولا هم يحزنون | Not a misprint: without the و these are exactly the words of 10:62 (about the friends of Allah, which the sentence is about), so the reference could be changed to 10:62 | note |
+| 297 | 10:62 | لا خوف عليهم ولا هم يحزنون | The book's words are exactly those of 10:62 (our copy had 2:62); reference changed on the owner's decision of 2026-12-23 | reference changed |
 
 Opening left out: p. 43 (38:26, ف), p. 57 (2:284, و), p. 98 (6:94, و), p. 100 (2:216, و), p. 106 (42:30, و), p. 111 (49:12, و), p. 111 (2:189, و), p. 113 (42:40, و), p. 142 (4:29, و), p. 162 (42:30, و), p. 182 (12:19, و), p. 208 (22:78, و), p. 330 (15:9, و), p. 331 (15:9, و), p. 396 (19:96, و)
 

@@ -10,6 +10,7 @@ Where decisions are saved (so that re-running the checks does not lose them):
   Qur'an       DIFFERS / DECIDED / KEPT ayat: <volume dir>/quran-decisions.tsv, read by mark_arabic.py
                (Accept = use the Qur'an words, Reject = keep as printed; run mark_arabic.py --write to apply);
                other entries: reports/volNN-review.tsv
+  scan         ayat compared with the scans (reports/ayat-scan-findings.tsv): reports/volNN-review.tsv
   hadith       reports/volNN-review.tsv; the text starts as the book's own words (PLAN rule 14)
 Nothing here edits page-notes/: applying an accepted correction or reverting a rejected one is a separate step.
 """
@@ -490,6 +491,9 @@ def parse_corrections(path, volume, text=None):
         headers = [cell.strip().lower() for cell in split_row(lines[i])]
         i += 2
         while i < len(lines) and lines[i].lstrip().startswith('|'):
+            if SCAN_MARK in lines[i]:          # reviewed in the "Ayat scan check" view instead
+                i += 1
+                continue
             cells = split_row(lines[i])
             if all(re.fullmatch(r':?-+:?', cell.replace(' ', '')) for cell in cells):
                 i += 1
@@ -546,6 +550,129 @@ def parse_corrections(path, volume, text=None):
             items.append(item)
             i += 1
     return items
+
+
+# ---------------------------------------------------------------- ayat compared with the scans
+# reports/ayat-scan-findings.tsv: vol|PDF page|ayah|start of the ayah on the site|kind|the book prints|why|our text before
+# Listed per volume, or for all volumes together (volume 0). W rows (the book leaves out an opening و/ف) are not
+# listed: the owner decided on 2026-12-23 that the site keeps the Qur'an's full words there.
+
+SCAN_FILE = 'ayat-scan-findings.tsv'
+SCAN_MARK = 'scan check of 2026-12-'
+SCAN_GROUPS = ('Fix you asked for', 'Misprint in the book', 'Spacing slip or missing alif in the book',
+               'Our own slip, corrected')
+SCAN_HELP = {
+    'M': ('Upper box: what the book prints. Lower box: the Qur\'an\'s words, as the site shows them. The words that '
+          'differ are highlighted; the rest of the ayah is given for context.\n'
+          'Accept: keep the Qur\'an\'s words on the site. Reject: this needs another look (tell Claude what).'),
+    'T': ('Nothing is wrong in the book here: our copy was wrong and has been corrected. Upper box: our text before. '
+          'Lower box: our text now. Compare the lower box with the scan.\n'
+          'Accept: the correction is right. Reject: undo it, or tell Claude what it should be.'),
+    'R': ('The book\'s words are exactly those of another ayah, so the reference was changed. Upper box: our text before. '
+          'Lower box: our text now.\nAccept: the new reference is right. Reject: go back to the old one.'),
+}
+
+
+def scan_plain(text):
+    import scan_ayat
+    return scan_ayat.plain(text)
+
+
+def book_reading(printed, ayah):
+    """The ayah with the book's printed words put in where they differ; every other word is left exactly as in
+    `ayah`, so that only real differences are highlighted."""
+    from scan_ayat import seen_letters, tokens
+    words = ayah.split()
+    # the patterns allow for OCR confusions (م/ہ, ن/د); here the book's words were read by eye
+    patterns = [''.join(b for _, b in tokens(w)).replace('[مہ]', 'م').replace('[ند]', 'ن') for w in words]
+    letters = [seen_letters(w) for w in words]
+    printed = re.sub(r'\([^)]*\)', '…', printed)
+    out, done, first = [], 0, None
+    for part in printed.split('…'):
+        part = [w for w in part.split() if seen_letters(w)]
+        if not part:
+            continue
+        target = ''.join(seen_letters(w) for w in part)
+        best = None
+        for begin in range(done, len(words)):
+            for end in range(begin + 1, min(len(words), begin + len(part) + 7) + 1):
+                score = difflib.SequenceMatcher(None, target, ''.join(letters[begin:end]), autojunk=False).ratio()
+                if best is None or score > best[0]:
+                    best = (score, begin, end)
+        if not best:
+            continue
+        _, begin, end = best
+        same = lambda i, j: re.fullmatch(patterns[begin + i], seen_letters(part[j])) is not None
+        n, m = end - begin, len(part)
+        table = [[0] * (m + 1) for _ in range(n + 1)]
+        for i in range(n - 1, -1, -1):
+            for j in range(m - 1, -1, -1):
+                table[i][j] = table[i + 1][j + 1] + 1 if same(i, j) else max(table[i + 1][j], table[i][j + 1])
+        out += words[done:begin]
+        i = j = 0
+        while i < n and j < m:
+            if same(i, j):
+                out.append(words[begin + i])
+                i, j = i + 1, j + 1
+            elif table[i][j + 1] >= table[i + 1][j]:
+                out.append(part[j])
+                j += 1
+            else:
+                out += [] if letters[begin + i] else [words[begin + i]]      # keep an ayah-end sign
+                i += 1
+        out += part[j:]
+        first = begin if first is None else first
+        done = end
+    whole = ' '.join(out + words[done:])
+    if whole == ayah and first:           # the word left out stood before the first printed one
+        return ' '.join(words[first:])
+    return whole
+
+
+def parse_scan(reports, volume, text):
+    """The scan-check entries of one volume."""
+    path = reports / SCAN_FILE
+    if not path.exists():
+        return []
+    text.load()
+    reviews = saved_reviews(reports, volume, 'scan')
+    items, seen = [], {}
+    for number, line in enumerate(path.read_text(encoding='utf-8').splitlines()):
+        cells = line.split('|')
+        if line.startswith('#') or len(cells) < 7 or cells[0] != f'{volume:02d}' or cells[4] not in 'MSTR':
+            continue
+        pdf, ref, start, kind, printed, why = int(cells[1]), cells[2], cells[3], cells[4], cells[5], cells[6]
+        marks = [body for r, body in re.findall(r'﴿([^|﴾]*)\|([^﴾]*)﴾', text.pages.get(pdf - 1, '')) if r == ref]
+        site = next((body for body in marks if scan_plain(body).startswith(start)), '')
+        base_key = f'{pdf} {ref} {kind} {start}'
+        seen[base_key] = seen.get(base_key, 0) + 1
+        key = base_key + (f' #{seen[base_key]}' if seen[base_key] > 1 else '')
+        if '(translation)' in printed:              # one ayah printed in pieces
+            site = ' … '.join(marks)
+        if kind in 'MS':
+            original, corrected = book_reading(printed, site), site
+        else:
+            old_ref, _, old = (cells[7] if len(cells) > 7 else '').partition('#')
+            original, corrected = f'﴿{old_ref}﴾ {old}', f'﴿{ref}﴾ {site}'
+        group = (0 if "owner's decision" in why or '(translation)' in printed else
+                 {'M': 1, 'S': 2}.get(kind, 3))
+        saved = reviews.get((pdf - 1, key))
+        note = [f'Ayah: {ref}', f'The book prints: {printed}', f'What differs: {why}' if kind in 'MS' else f'What was done: {why}']
+        if not site:
+            note.append('The ayah was not found on this page of our text any more.')
+        item = base_item(volume, 'scan', number, SCAN_GROUPS[group], f'p{pdf - 1} (PDF {pdf})', original,
+                         display_text(saved[1]) if saved and saved[1] else corrected, '\n'.join(note), pdf, pdf - 1)
+        item['id'] = f'scan:{number + 1}'
+        item['key'] = key
+        item['group'] = group
+        item['arabic'] = True
+        item['letters'] = kind in 'TR'
+        item['help'] = SCAN_HELP['M' if kind in 'MS' else kind]
+        item['boxtitle'] = 'The book prints' if kind in 'MS' else 'Our text before'
+        item['lowertitle'] = 'The site shows (the Qur’an’s words) — editable' if kind in 'MS' else 'Our text now — editable'
+        item['status'] = saved[0] if saved else 'unreviewed'
+        items.append(item)
+    return sorted(items, key=lambda item: (item['group'], item['pdf_page']))
 
 
 def continuation(block, label):
@@ -977,17 +1104,33 @@ class ReportStore:
             volume = int(match.group(1))
             report = {'corrections': 'corrections', 'quran-check': 'quran', 'hadith-check': 'hadith'}[match.group(2)]
             volumes.setdefault(volume, []).append(report)
+        if (self.reports / SCAN_FILE).exists():
+            for line in (self.reports / SCAN_FILE).read_text(encoding='utf-8').splitlines():
+                cells = line.split('|')
+                if cells[0].isdigit() and len(cells) > 6 and cells[4] in 'MSTR':
+                    for number in (0, int(cells[0])):          # 0: all volumes together
+                        if 'scan' not in volumes.setdefault(number, []):
+                            volumes[number].append('scan')
         return [{'volume': volume, 'reports': sorted(volumes[volume])} for volume in sorted(volumes)]
 
+    def text_of(self, volume):
+        with self.lock:
+            text = self.texts.setdefault(volume, VolumeText(volume))
+            text.load()
+        return text
+
     def items(self, volume, report):
+        if report == 'scan':
+            if volume:
+                return parse_scan(self.reports, volume, self.text_of(volume))
+            every = [item for entry in self.volumes() if entry['volume'] and 'scan' in entry['reports']
+                     for item in parse_scan(self.reports, entry['volume'], self.text_of(entry['volume']))]
+            return sorted(every, key=lambda item: item['group'])
         path = report_path(self.reports, volume, report)
         if not path.exists():
             return []
         if report == 'corrections':
-            with self.lock:
-                text = self.texts.setdefault(volume, VolumeText(volume))
-                text.load()
-            return parse_corrections(path, volume, text)
+            return parse_corrections(path, volume, self.text_of(volume))
         if report == 'quran':
             return parse_quran(path, volume, self.reports)
         return parse_hadith(path, volume, self.references, self.reports)
@@ -1012,7 +1155,7 @@ class ReportStore:
                 self.save_decision(volume, item, status, edited, ref)
             else:
                 edit = '' if same_text(edited, item['corrected']) and item['status'] in ('unreviewed', 'info') else edited
-                key = skeleton(item['original'])
+                key = item.get('key') or skeleton(item['original'])
                 tsv_replace(review_file(self.reports, volume), REVIEW_HEADER,
                             lambda row: row[:3] == [report, str(item['printed_page']), key],
                             [report, str(item['printed_page']), key, status, stored_text(edit)])
@@ -1063,6 +1206,7 @@ select,button{font:inherit;border:1px solid var(--line);border-radius:6px;backgr
 .workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:12px;height:calc(100vh - 122px);min-height:520px}.left{display:flex;flex-direction:column;gap:10px;min-height:0;overflow:auto}.itembar{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:9px 12px}.itemtitle{font-weight:700}.badge{border-radius:20px;padding:2px 9px;font-size:12px;background:#edf0ee;color:var(--muted)}.badge.accepted{background:var(--greenbg);color:var(--green)}.badge.rejected{background:var(--redbg);color:var(--red)}
 details{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:7px 11px;max-height:38vh;overflow:auto;flex:none}
 [hidden]{display:none!important}
+.differs mark{text-decoration:none!important}
 .help{margin:6px 0;color:var(--muted);white-space:pre-wrap;direction:ltr;text-align:left}
 .alt{border-top:1px solid var(--line);padding:6px 0}.althead{direction:ltr;text-align:left;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}.althead b{color:var(--ink)}.althead button{padding:2px 9px;font-size:12px}.alt.chosen .althead b{color:var(--accent)}.alt.chosen{background:#f1f8f5}
 .ayah{direction:rtl;text-align:right;font:22px/2.1 "Scheherazade New","Geeza Pro","Noto Naskh Arabic",serif;margin:2px 4px}
@@ -1077,7 +1221,7 @@ details{background:var(--paper);border:1px solid var(--line);border-radius:8px;p
 <div class="top"><h1>Report review</h1><span class="counts" id="counts">Loading…</span></div>
 <div class="controls">
 <label>Volume <select id="volume"></select></label>
-<label>Report <select id="report"><option value="corrections">Corrections</option><option value="quran">Qur’an check</option><option value="hadith">Hadith check</option></select></label>
+<label>Report <select id="report"><option value="corrections">Corrections</option><option value="quran">Qur’an check</option><option value="hadith">Hadith check</option><option value="scan">Ayat scan check</option></select></label>
 <label>Show <select id="filter"><option value="all">All</option><option value="unreviewed">Unreviewed</option><option value="accepted">Accepted</option><option value="rejected">Rejected</option></select></label>
 <button id="prev">← Previous</button><button id="next">Next →</button>
 <button id="accept" class="accept">Accept</button><button id="reject" class="reject">Reject</button>
@@ -1089,8 +1233,8 @@ details{background:var(--paper);border:1px solid var(--line);border-radius:8px;p
 <section class="left">
 <div class="itembar"><span id="itemtitle" class="itemtitle">No item</span><span id="badge" class="badge"></span></div>
 <details id="details" open><summary>Report details</summary><div id="help" class="help"></div><div id="note" class="note" dir="auto"></div><div id="alts"></div></details>
-<div class="panel"><h2><span id="originaltitle">Book’s words (as transcribed)</span> <span class="legend" id="removedlegend">removed <span style="background:var(--redbg)"></span></span></h2><div id="original" class="text" dir="auto"></div></div>
-<div class="panel editable" id="correctedpanel"><h2><span><span id="correctedtitle">Correction — editable</span> · <span class="edithint">click in this box to edit: delete or change words, then press Accept</span></span> <span class="legend">added <span style="background:var(--greenbg)"></span></span></h2><div id="corrected" class="text" dir="auto" contenteditable="true" spellcheck="false"></div></div>
+<div class="panel"><h2><span id="originaltitle">Book’s words (as transcribed)</span> <span class="legend" id="removedlegend"><b id="oldlegend">removed</b> <span style="background:var(--redbg)"></span></span></h2><div id="original" class="text" dir="auto"></div></div>
+<div class="panel editable" id="correctedpanel"><h2><span><span id="correctedtitle">Correction — editable</span> · <span class="edithint">click in this box to edit: delete or change words, then press Accept</span></span> <span class="legend"><b id="newlegend">added</b> <span style="background:var(--greenbg)"></span></span></h2><div id="corrected" class="text" dir="auto" contenteditable="true" spellcheck="false"></div></div>
 </section>
 <section class="pdfpanel"><div class="pdfhead"><strong id="pdftitle">PDF page</strong><a id="pdflink" target="_blank" rel="noopener">Open PDF</a></div><div class="pdfview" id="pdfview"><div class="empty">Select an item to view its page.</div></div></section>
 </main>
@@ -1129,13 +1273,13 @@ async function api(path,options){const response=await fetch(path,options);const 
 function showError(message){$('error').textContent=message;$('error').classList.toggle('show',!!message)}
 async function loadVolumes(){
  const volumes=await api('/api/volumes');
- $('volume').innerHTML=volumes.map(v=>'<option value="'+v.volume+'" data-reports="'+v.reports.join(',')+'">Volume '+v.volume+'</option>').join('');
+ $('volume').innerHTML=volumes.map(v=>'<option value="'+v.volume+'" data-reports="'+v.reports.join(',')+'">'+(v.volume?'Volume '+v.volume:'All volumes')+'</option>').join('');
  updateReports();await loadItems();
 }
 function updateReports(){
  const available=($('volume').selectedOptions[0]?.dataset.reports||'').split(',');
  for(const option of $('report').options)option.disabled=!available.includes(option.value);
- if($('report').selectedOptions[0]?.disabled)$('report').value=['corrections','quran','hadith'].find(report=>available.includes(report));
+ if($('report').selectedOptions[0]?.disabled)$('report').value=['corrections','quran','hadith','scan'].find(report=>available.includes(report));
 }
 async function loadItems(focusLine=null,fallback=0){
  showError('');allItems=await api('/api/items?volume='+$('volume').value+'&report='+$('report').value);applyFilter(focusLine,fallback);
@@ -1143,7 +1287,7 @@ async function loadItems(focusLine=null,fallback=0){
 function applyFilter(focusLine=null,fallback=0){
  const filter=$('filter').value;items=allItems.filter(item=>filter==='all'||item.status===filter);
  position=Math.max(0,Math.min(fallback,items.length-1));
- if(focusLine!==null){const found=items.findIndex(item=>item.line===focusLine);if(found>=0)position=found}
+ if(focusLine!==null){const found=items.findIndex(item=>item.volume+':'+item.line===focusLine);if(found>=0)position=found}
  render();
 }
 function render(){
@@ -1154,13 +1298,16 @@ function render(){
  for(const id of ['accept','reject','reset'])$(id).disabled=!items.length;
  if(!items.length){$('itemtitle').textContent='No item';$('badge').textContent='';$('original').textContent='';$('corrected').textContent='';$('note').textContent='';$('pdftitle').textContent='PDF page';$('pdfview').innerHTML='<div class="empty">No report item selected.</div>';return}
  const item=items[position];
- $('itemtitle').textContent=item.category+' · '+item.page_label+' · '+REPORT_LABEL[item.report];
+ $('itemtitle').textContent=($('volume').value==='0'?'Volume '+item.volume+' · ':'')+item.category+' · '+item.page_label+' · '+REPORT_LABEL[item.report];
  $('badge').textContent=item.status==='info'?'no decision needed':item.status;$('badge').className='badge '+item.status;
- chosenRef=item.ref||null;letterDiff=item.report==='quran';
+ chosenRef=item.ref||null;letterDiff=item.report==='quran'||!!item.letters;
  $('help').textContent=item.help||'';
  $('note').replaceChildren(...(item.note||'').split('\n').filter(Boolean).map(line=>{const d=document.createElement('div');d.dir='auto';d.textContent=line;return d}));
  $('details').hidden=!item.note&&!item.help&&!(item.alternatives||[]).length;
  for(const id of ['original','corrected']){$(id).classList.toggle('arabic',!!item.arabic);$(id).dir=item.arabic?'rtl':'auto'}
+ const differs=item.report==='scan'&&!item.letters;      // a misprint: nothing was removed or added
+ document.querySelector('.left').classList.toggle('differs',differs);
+ $('oldlegend').textContent=differs?'differs':'removed';$('newlegend').textContent=differs?'differs':'added';
  renderAlternatives(item);
  $('correctedpanel').hidden=!!item.readonly;$('removedlegend').hidden=!!item.readonly;
  $('originaltitle').textContent=item.boxtitle||(item.readonly?'Book’s words (as transcribed) — unchanged':'Book’s words (as transcribed)');
@@ -1185,9 +1332,9 @@ function renderAlternatives(item){
  setTitles();
 }
 function setTitles(){
- const item=items[position];$('correctedtitle').textContent=item&&item.report==='quran'&&chosenRef?'Qur’an words ('+chosenRef+') — editable':'Correction — editable';
+ const item=items[position];$('correctedtitle').textContent=item&&item.lowertitle?item.lowertitle:item&&item.report==='quran'&&chosenRef?'Qur’an words ('+chosenRef+') — editable':'Correction — editable';
 }
-const REPORT_LABEL={corrections:'Correction',quran:'Qur’an check',hadith:'Hadith check'};
+const REPORT_LABEL={corrections:'Correction',quran:'Qur’an check',hadith:'Hadith check',scan:'Ayat scan check'};
 async function save(status){
  if(!items.length||busy)return;busy=true;showError('');for(const id of ['accept','reject','prev','next'])$(id).disabled=true;
  const item=items[position];
@@ -1195,7 +1342,7 @@ async function save(status){
   await api('/api/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({volume:item.volume,report:item.report,line:item.line,status,corrected:editedText(),ref:chosenRef})});
   // go on to the entry after this one (the saved entry may leave a filtered view, e.g. "unreviewed")
   const next=items[position+1],at=position;
-  dirty=false;await loadItems(next?next.line:item.line,next?at:items.length-1);
+  dirty=false;const focus=next||item;await loadItems(focus.volume+':'+focus.line,next?at:items.length-1);
  }catch(error){
   showError(error.message);for(const id of ['accept','reject'])$(id).disabled=false;
   $('prev').disabled=position===0;$('next').disabled=position===items.length-1;

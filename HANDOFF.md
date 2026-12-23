@@ -142,7 +142,8 @@ Owner's decision: (1) ayat are replaced by verified Qur'an text, (3) Arabic is r
   every ayah mark from the reference text; `tools/verify_ayat.py` checks them.
   `tools/scan_ayat.py` (`ocr`, then `compare`; usage at the top of the file) compares the ayat with the scan by OCR and
   lists the lines to read by eye. `tools/scan_cut.py` then lists quotations our copy may have cut short. Findings go in
-  `reports/ayat-scan-findings.tsv` (M misprint, S spacing, W opening left out, T our slip, corrected);
+  `reports/ayat-scan-findings.tsv` (M misprint, S spacing, W opening left out, T our slip, corrected, R reference changed; T and R end with our text before);
+  the owner reviews them in `tools/review_reports.py`, report "Ayat scan check" (W rows are not listed);
   `tools/log_scan_findings.py` copies them into the volumes' corrections reports (safe to run again).
 - **Markup in page-notes** (use it when transcribing from now on):
   - `﴿9:119|<ayah text>﴾` an ayah or part of one; the text comes from the reference mushaf.
