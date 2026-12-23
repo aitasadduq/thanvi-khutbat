@@ -6,7 +6,7 @@ Update the **Status** and **Next steps** sections at the end of every working se
 
 ---
 
-## 1. Status (2026-12-22)
+## 1. Status (2026-12-23)
 
 - **Ayat checked against the scans (2026-12-22, all of Vols 1–31):** the transcription had typed the Qur'an's words in
   places where the book prints something else, unreported (`mark_arabic.py` compares the *transcription*, not the scan, so
@@ -19,10 +19,12 @@ Update the **Status** and **Next steps** sections at the end of every working se
   marks and hamza seats not checked); quotations the OCR confirmed in full were not read by eye.
   Also fixed: page numbers in Vols 11 (450–494), 14 (65–80) and 29 (a missing page header), ayat split over a page break
   (Vols 3, 21, 26), text of Vol 20 pp. 203/204. Ayah wording on the site was not changed for the book's misprints.
-  **Waiting for the owner:** (a) keep the Qur'an's words where the book leaves out an opening و/ف (now) or cut to what is
-  printed; (b) cut the 3 Vol 6 continuations (pp. 137, 344, 479) as was done for such cases in the other volumes;
-  (c) the 5 notes: change the reference to the other ayah? Vols 14 p. 99, 15 pp. 45 and 343, 19 pp. 142 and 297.
-  When transcribing, type an ayah as the book prints it, and stop where the book stops.
+  **Owner (2026-12-23): keep the Qur'an's full words** where the book leaves out an opening و/ف (or a word); the site
+  stays as it is there and the omission is only reported. Applies to all volumes.
+  **Waiting for the owner:** (a) cut the 3 Vol 6 continuations (pp. 137, 344, 479) as was done for such cases in the other
+  volumes; (b) the 5 notes: change the reference to the other ayah? Vols 14 p. 99, 15 pp. 45 and 343, 19 pp. 142 and 297.
+  When transcribing, type an ayah as the book prints it and stop where the book stops, but keep an opening و/ف that the
+  book leaves out, and report it.
 - **Ayat (2026-12-06): every ayah on the site is now Quran.com's Indo-Pak text** with the owner's three words (rule 10). Volume 32 still not started.
 - **Owner (2026-11-15): finish Volume 31 but do not start Volume 32.**
 - **Report review tool (2026-11-20, from Anas Tasadduq's PR, fixed):** `python3 -I tools/review_reports.py` opens a local browser page (127.0.0.1 only) to accept or reject the entries of the corrections, Qur'an-check and hadith-check reports beside the scan. Decisions: corrections → inline `<!-- review: … -->` mark in the report (manual edits stored as changed lines only); Qur'an DIFFERS/DECIDED/KEPT → the volume's `quran-decisions.tsv` (then run `mark_arabic.py --write`); everything else → `reports/volNN-review.tsv`, so re-running the checks loses nothing. It never edits `page-notes/`: applying accepted edits and reverting rejected corrections stays a separate step (see the standing line under Next steps).
