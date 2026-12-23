@@ -23,7 +23,10 @@ import sys
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+try:
+    from PIL import Image, ImageDraw, ImageFont
+except ImportError:          # only the OCR and the review sheets need it, not tools/review_reports.py
+    Image = ImageDraw = ImageFont = None
 
 MARK = re.compile(r'﴿([^|﴾]*)\|([^﴾]*)﴾')
 PASSES = tuple(os.environ.get('SCAN_PASSES', 'f2 b2 f3 b3').split())   # f/b: installed ("fast") or "best" model; 2/3: enlargement

@@ -1,9 +1,9 @@
 # Ayat checked against Tanzil and Quran.com
 
-9243 ayah marks checked.
+9244 ayah marks checked.
 
-- Tanzil (Uthmani, letters without alif/hamza): 9221 the same, 22 the same words in another spelling, **0 differ**.
-- Quran.com (Indo-Pak, letters with alif): 9243 the same, 0 differ only in ا و ی (hamza seat or spelling; listed below), **0 differ**.
+- Tanzil (Uthmani, letters without alif/hamza): 9222 the same, 22 the same words in another spelling, **0 differ**.
+- Quran.com (Indo-Pak, letters with alif): 9244 the same, 0 differ only in ا و ی (hamza seat or spelling; listed below), **0 differ**.
 
 | volume | ayah marks | Tanzil: differ | Tanzil: spelling only | Quran.com: differ |
 |---|---|---|---|---|
@@ -12,7 +12,7 @@
 | Vol 03 deen o dunya | 270 | 0 | 0 | 0 |
 | Vol 04 huqooq o faraiz | 318 | 0 | 0 | 0 |
 | Vol 05 milad un nabi | 310 | 0 | 0 | 0 |
-| Vol 06 nizam e shariat | 379 | 0 | 0 | 0 |
+| Vol 06 nizam e shariat | 380 | 0 | 0 | 0 |
 | Vol 07 haqiqat e ibadat | 303 | 0 | 0 | 0 |
 | Vol 08 haqiqat e mal o jah | 299 | 0 | 2 | 0 |
 | Vol 09 fazail e sabr o shukr | 423 | 0 | 0 | 0 |
