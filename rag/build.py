@@ -16,6 +16,7 @@ Usage:
     python3 -I rag/build.py [--vol N[,N...]] [--out DIR] [--no-links]
 
 --no-links skips rendering the site pages (much faster; `link` then has no highlight locator).
+Then `python3 -I rag/build_search.py` turns these files into the site's search data (site/search/).
 """
 import os, re, sys, json, hashlib, string, time
 from collections import defaultdict, Counter

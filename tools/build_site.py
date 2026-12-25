@@ -623,6 +623,7 @@ def build_volume(v, artifact=False):
 <nav aria-label="کتاب">
 <a class="btn" href="#contents" data-view="contents">فہرست مضامین</a>
 <a class="btn" href="#index" data-view="index">اشاریہ</a>
+<a class="btn" href="search.html">تلاش</a>
 <form id="goto" role="search"><input id="gotop" inputmode="numeric" placeholder="صفحہ نمبر" aria-label="صفحہ نمبر پر جائیں"><button class="btn" type="submit">جائیں</button></form>
 </nav></header>
 <div class="scrim"></div>
@@ -687,12 +688,170 @@ ul{{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fil
 li a,li.off{{display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:6px;padding:4px 12px;text-decoration:none;color:var(--ink)}}
 li a b{{color:var(--accent)}} li a:hover{{border-color:var(--accent)}}
 li.off{{color:var(--muted);opacity:.7}} li span{{font-size:13px}}
+.find a{{display:inline-block;border:1px solid var(--accent);border-radius:6px;padding:0 14px;color:var(--accent);text-decoration:none}}
 </style></head><body>
 <main><h1>خطبات حکیم الامت</h1><p>حکیم الامت مولانا اشرف علی تھانویؒ کے مواعظ — متن، فہرست اور اشاریہ</p>
+<p class="find"><a href="search.html">تمام جلدوں میں تلاش کریں</a></p>
 <ul>{''.join(items)}</ul></main>
 </body></html>
 '''
 
+
+# ---- Search page (RAG_PLAN.md §9 Phase 1) ------------------------------------------------------------------
+# search.html searches all volumes in the browser: list A (BM25 over passages) and list C (BM25 over index heads,
+# whose pages give passages), fused by reciprocal rank. The data in search/ is written by rag/build_search.py.
+
+def search_js_constants():
+    """khutbat_data.normalise() as data for the page's JavaScript, so both normalise words the same way."""
+    import khutbat_data as K
+    ch = lambda v: chr(v) if isinstance(v, int) else v      # str.maketrans values: code points or strings
+    fold = {chr(k): ch(v) for k, v in K._SEARCH_FOLD.items()}
+    dig = {chr(k): ch(v) for k, v in K.ASCII_DIG.items()}
+    return json.dumps({'invisible': K._INVISIBLE.pattern, 'marks': K._MARKS.pattern, 'punct': K._PUNCT.pattern,
+                       'fold': fold, 'digits': dig, 'spelling': K.SPELLING, 'spelling_re': K._SPELLING.pattern},
+                      ensure_ascii=False)
+
+
+SEARCH_JS = r'''
+(function(){
+const C=__CONST__;
+const RE={inv:new RegExp(C.invisible,'g'),marks:new RegExp(C.marks,'g'),punct:new RegExp(C.punct,'g'),sp:new RegExp(C.spelling_re,'g')};
+function normalise(s){s=s.replace(RE.inv,'').replace(RE.marks,'');let o='';for(const ch of s){const d=C.digits[ch];o+=d!==undefined?d:ch;}
+ let f='';for(const ch of o){const x=C.fold[ch];f+=x!==undefined?x:ch;}
+ f=f.replace(RE.punct,' ').replace(/\s+/g,' ').trim();return f.replace(RE.sp,(m,w)=>C.spelling[w]);}
+function shard(w,n){let h=0x811c9dc5;for(let i=0;i<w.length;i++){h^=w.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h%n;}
+const UD='۰۱۲۳۴۵۶۷۸۹',ud=n=>String(n).replace(/\d/g,d=>UD[d]);
+const cache={};function get(path){if(!cache[path])cache[path]=fetch('search/'+path).then(r=>{if(!r.ok)throw new Error(path);return r.json()});return cache[path];}
+const pad=(n,k)=>String(n).padStart(k,'0');
+let M=null;
+const $=id=>document.getElementById(id);
+const form=$('sf'),qi=$('sq'),vs=$('sv'),out=$('res'),stat=$('stat');
+const SECT={topics:'موضوع',ayat:'آیت',hadith:'حدیث',people:'شخصیت',stories:'حکایت',parables:'مثال',places:'مقام',books:'کتاب',poetry:'شعر',sayings:'قول'};
+const K1=1.2,B=0.75,RRF=60;
+async function meta(){if(!M){M=await get('meta.json');
+ const o=Object.entries(M.vols).map(([v,x])=>`<option value="${v}">جلد ${ud(v)}: ${esc(x.title)}</option>`).join('');
+ vs.insertAdjacentHTML('beforeend',o);const p=new URLSearchParams(location.search);if(p.get('v'))vs.value=p.get('v');
+ M.drop=new Set(M.dropped);}return M;}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function idf(df,n){return Math.log(1+(n-df+.5)/(df+.5));}
+function docVol(i){return M.docs.vol[i];}
+// Ayah reference: 2:183, ۲:۱۸۳, البقرہ ۱۸۳, سورۃ البقرہ آیت ۱۸۳
+function ayahQuery(q){let d='';for(const ch of q){const x=C.digits[ch];d+=x!==undefined?x:ch;}
+ let m=d.trim().match(/^(\d{1,3})\s*[:：]\s*(\d{1,3})$/);
+ if(m)return (+m[1])+':'+(+m[2]);
+ const t=normalise(q).split(' ').filter(w=>!['سورہ','سورت','سوره','ایت','ایات','نمبر'].includes(w));
+ if(t.length>=2&&/^\d+$/.test(t[t.length-1])){const name=t.slice(0,-1).join(' ');const no=M.surahs[name]||M.surahs['ال'+name];
+  if(no)return no+':'+(+t[t.length-1]);}
+ return null;}
+async function listA(words,vol){const sc=new Map();
+ await Promise.all(words.map(async w=>{const d=await get('p/'+pad(shard(w,M.p_shards),3)+'.json');const p=d[w];if(!p)return;
+  const id=idf(p.length/2,M.n);let doc=0;
+  for(let i=0;i<p.length;i+=2){doc+=p[i];const tf=p[i+1];if(vol&&docVol(doc)!=vol)continue;
+   const len=M.docs.len[doc];sc.set(doc,(sc.get(doc)||0)+id*tf*(K1+1)/(tf+K1*(1-B+B*len/M.avgdl)));}}));
+ return [...sc.entries()].sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,300).map(x=>x[0]);}
+async function listC(words,vol){const sc=new Map(),hit=new Map();
+ await Promise.all(words.map(async w=>{const d=await get('h/'+pad(shard(w,M.h_shards),2)+'.json');const p=d[w];if(!p)return;
+  const id=idf(p.length,M.h_n);let h=0;
+  for(const x of p){h+=x;const L=M.hlen[h]>>1;sc.set(h,(sc.get(h)||0)+id*(K1+1)/(1+K1*(1-B+B*L/M.h_avgdl)));hit.set(h,(hit.get(h)||0)+1);}}));
+ // a head must hold every query word when it can; a sub-entry match counts a little more than a head-only one
+ const need=Math.max(...hit.values(),0);
+ const heads=[...sc.entries()].filter(([h])=>hit.get(h)===need).map(([h,s])=>[h,s*((M.hlen[h]&1)?1.1:1)])
+  .sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,40);
+ const rows=await Promise.all(heads.map(async([h])=>(await get('hd/'+pad(Math.floor(h/M.head_block),3)+'.json'))[h%M.head_block]));
+ const docs=[],depth=new Map(),seen=new Set();
+ rows.forEach(r=>{for(const x of r[4]){const doc=Math.floor(x/3),dp=x%3;if(vol&&docVol(doc)!=vol)continue;
+  if(!depth.has(doc)||dp<depth.get(doc))depth.set(doc,dp);if(!seen.has(doc)&&docs.length<300){seen.add(doc);docs.push(doc);}}});
+ return {docs,depth,rows};}
+let state=null;
+async function search(q,vol){await meta();const t0=performance.now();
+ const ay=ayahQuery(q);let ranked,words=[],rows=[];
+ if(ay){const a=await get('ay.json');ranked=(a[ay]||[]).filter(d=>!vol||docVol(d)==vol);}
+ else{words=[...new Set(normalise(q).split(' ').filter(w=>w&&!M.drop.has(w)))];
+  if(!words.length){ranked=[];}
+  else{const [A,Cl]=await Promise.all([listA(words,vol),listC(words,vol)]);rows=Cl.rows;
+   const s=new Map();A.forEach((d,i)=>s.set(d,(s.get(d)||0)+1/(RRF+i+1)));Cl.docs.forEach((d,i)=>s.set(d,(s.get(d)||0)+1/(RRF+i+1)));
+   for(const [d,dp] of Cl.depth)s.set(d,s.get(d)+(2-dp)*0.0002);
+   ranked=[...s.entries()].sort((a,b)=>b[1]-a[1]||a[0]-b[0]).map(x=>x[0]);}}
+ state={q,vol,ay,words:new Set(words),rows,ranked,shown:0,ms:performance.now()-t0};
+ out.innerHTML='';await more();}
+function snippet(text,words){const ws=text.replace(/\n/g,' ').split(' ');let depth=0;
+ const tok=ws.map(w=>{const ar=depth>0||/^[﴿«]/.test(w);for(const c of w){if(c=='﴿'||c=='«')depth++;else if((c=='﴾'||c=='»')&&depth)depth--;}
+  return {w,ar,hit:words.size&&normalise(w).split(' ').some(x=>words.has(x))};});
+ const W=55;let best=0,bs=-1;
+ for(let i=0;i<Math.max(1,tok.length-W+1);i+=5){const s=new Set();for(let k=i;k<Math.min(tok.length,i+W);k++)if(tok[k].hit)s.add(normalise(tok[k].w));
+  if(s.size>bs){bs=s.size;best=i;}}
+ const part=tok.slice(best,best+W).map(t=>{let h=esc(t.w);if(t.hit)h='<mark>'+h+'</mark>';return t.ar?'<span class="ar">'+h+'</span>':h;}).join(' ');
+ return (best>0?'… ':'')+part+(best+W<tok.length?' …':'');}
+function badges(terms,words){const hits=[],strong=[],seen=new Set();
+ for(const [type,head,sub,dp] of terms){const t=normalise(head+' '+sub).split(' ');const lab=type+': '+head+(sub?' › '+sub:'');
+  if(seen.has(lab))continue;seen.add(lab);
+  if(words.size&&t.some(x=>words.has(x)))hits.push([lab,dp]);else if(dp<2)strong.push([lab,dp]);}
+ const pick=(hits.length?hits:strong).slice(0,hits.length?6:3);
+ return pick.map(([l,dp])=>`<span class="bd${hits.length?' on':''}${dp<2?' st':''}">${esc(l.length>90?l.slice(0,88)+'…':l)}</span>`).join('');}
+async function more(){const S=state;const next=S.ranked.slice(S.shown,S.shown+20);S.shown+=next.length;
+ if(!S.ranked.length){stat.textContent=S.ay?'اس آیت ('+S.ay+') کا حوالہ کسی جلد میں نہیں ملا۔':'کوئی نتیجہ نہیں ملا۔ دوسرے الفاظ آزمائیں۔';$('more').hidden=true;return;}
+ stat.textContent=(S.ay?'آیت '+S.ay+': ':'')+ud(S.ranked.length)+' نتائج'+(S.vol?' (جلد '+ud(S.vol)+')':' (جلد ۱–'+ud(Object.keys(M.vols).length)+')');
+ const blocks=await Promise.all(next.map(d=>get('t/'+pad(Math.floor(d/M.text_block),3)+'.json')));
+ const html=next.map((d,k)=>{const [text,terms]=blocks[k][d%M.text_block];const D=M.docs,v=D.vol[d];
+  const pg=D.p0[d]===D.p1[d]?'ص '+ud(D.p0[d]):'ص '+ud(D.p0[d])+'–'+ud(D.p1[d]);const sub=M.subs[D.sub[d]];
+  const href='v'+pad(v,2)+'.html#'+D.loc[d];
+  return `<article class="r"><h3><a href="${href}">جلد ${ud(v)}، ${pg}</a> <small>${esc(M.vols[v].title)} · ${esc(M.sermons[D.sermon[d]])}${sub?' › '+esc(sub):''}</small></h3>
+<p class="sn">${snippet(text,S.words)}</p><div class="bds">${badges(terms,S.words)}</div><a class="open" href="${href}">صفحہ کھولیں ←</a></article>`;}).join('');
+ out.insertAdjacentHTML('beforeend',html);$('more').hidden=S.shown>=S.ranked.length;}
+form.addEventListener('submit',e=>{e.preventDefault();const q=qi.value.trim();if(!q)return;const v=+vs.value||0;
+ const u=new URLSearchParams();u.set('q',q);if(v)u.set('v',v);history.replaceState(null,'','?'+u);
+ stat.textContent='تلاش ہو رہی ہے…';search(q,v).catch(err=>{stat.textContent='تلاش کا ڈیٹا نہیں مل سکا۔';console.error(err)});});
+$('more').onclick=()=>more();
+const p=new URLSearchParams(location.search);
+meta().then(()=>{if(p.get('q')){qi.value=p.get('q');form.requestSubmit();}}).catch(()=>{stat.textContent='تلاش کا ڈیٹا نہیں مل سکا۔';});
+})();
+'''
+
+
+def build_search_page():
+    n = len(VOLUMES)
+    js = SEARCH_JS.replace('__CONST__', search_js_constants())
+    return f'''<!doctype html>
+<html lang="ur" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تلاش · خطبات حکیم الامت</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{{--desk:#e3e8e4;--paper:#fbfcf8;--ink:#1d2523;--muted:#5b6964;--rule:#c9d3ce;--accent:#1d5a52;--hl:#f6e7a6}}
+@media (prefers-color-scheme:dark){{:root{{--desk:#0e1312;--paper:#161d1b;--ink:#dce5e1;--muted:#93a39d;--rule:#2b3633;--accent:#7cc3b6;--hl:#5b4f1c;color-scheme:dark}}}}
+body{{margin:0;background:var(--desk);color:var(--ink);font-family:'Noto Nastaliq Urdu',serif;line-height:2.2;
+padding:24px max(16px,env(safe-area-inset-left,0px)) 64px max(16px,env(safe-area-inset-right,0px))}}
+main{{max-width:52rem;margin:0 auto;background:var(--paper);border:1px solid var(--rule);padding:16px clamp(14px,4vw,40px) 32px}}
+h1{{text-align:center;color:var(--accent);margin:0;font-size:clamp(22px,5vw,30px)}}
+.top{{display:flex;justify-content:space-between;font-size:14px}} .top a{{color:var(--accent)}}
+form{{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}}
+input,select,button{{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:2px 10px}}
+input{{flex:1 1 16rem;min-width:0}} button{{background:var(--accent);color:var(--paper);border-color:var(--accent);cursor:pointer}}
+.hint{{font-size:13px;color:var(--muted);margin:0 0 8px}} #stat{{font-size:14px;color:var(--muted);margin:8px 0}}
+.r{{border-top:1px solid var(--rule);padding:8px 0 10px}}
+.r h3{{margin:0;font-size:16px;line-height:2}} .r h3 a{{color:var(--accent);text-decoration:none}} .r h3 small{{color:var(--muted);font-weight:400;font-size:13px}}
+.sn{{margin:2px 0;font-size:16px;line-height:2.3}} mark{{background:var(--hl);color:inherit;border-radius:2px}}
+.ar{{font-family:'Scheherazade New',serif;font-size:1.12em}}
+.bds{{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0}}
+.bd{{font-size:12px;line-height:1.9;border:1px solid var(--rule);border-radius:12px;padding:0 8px;color:var(--muted)}}
+.bd.on{{border-color:var(--accent);color:var(--ink)}} .bd.st{{font-weight:700}}
+.open{{font-size:13px;color:var(--accent)}} #more{{margin:12px auto 0;display:block}}
+.note{{font-size:12px;color:var(--muted);margin-top:20px}}
+</style></head><body>
+<main><div class="top"><a href="index.html">→ تمام جلدیں</a><span>جلد ۱–{ud(n)}</span></div>
+<h1>خطبات حکیم الامت میں تلاش</h1>
+<form id="sf" role="search"><input id="sq" type="search" placeholder="الفاظ یا آیت کا حوالہ لکھیں…" aria-label="تلاش" autofocus>
+<select id="sv" aria-label="جلد"><option value="0">تمام جلدیں</option></select><button type="submit">تلاش کریں</button></form>
+<p class="hint">اردو الفاظ لکھیں (مثلاً: صبر و شکر، توبہ، انگریز حمائل)، یا آیت کا حوالہ (۲:۱۸۳ یا البقرہ ۱۸۳)۔ نتائج میں متن کے ساتھ اشاریے کے متعلقہ اندراجات بھی دکھائے جاتے ہیں؛ صفحہ کھولیں تو وہ عبارت نمایاں ہو گی۔</p>
+<p id="stat" aria-live="polite"></p>
+<div id="res"></div>
+<button type="button" id="more" hidden>مزید نتائج</button>
+<p class="note">تلاش صرف الفاظ کی بنیاد پر ہے (ایک ہی لفظ کی دوسری صورتیں، انگریزی یا رومن اردو ابھی شامل نہیں)۔</p>
+</main>
+<script>{js}</script>
+</body></html>
+'''
 
 if __name__ == '__main__':
     out = sys.argv[1]
@@ -707,3 +866,4 @@ if __name__ == '__main__':
         print('wrote', path, os.path.getsize(path), 'bytes')
     if not artifact:
         open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(build_home())
+        open(os.path.join(out, 'search.html'), 'w', encoding='utf-8').write(build_search_page())

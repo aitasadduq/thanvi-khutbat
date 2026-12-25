@@ -237,7 +237,7 @@ terms); `parse_terms` returns `Term` (type, section, head, sub, depth, subheadin
 
 ### Phase 1 — Search on the static site (no server, no keys)
 
-**Data build done 2026-12-21** (`rag/build.py`; see `PLAN.md` §4). Search page not started.
+**Done:** data build 2026-12-21 (`rag/build.py`), search page 2026-12-25 (`rag/build_search.py` → `site/search/`, `site/search.html`); see `PLAN.md` §4.
 
 - `rag/build.py` writes `passages.jsonl` and `heads.jsonl` for all finished volumes.
 - Add a search page to the site: lexical search (lists A and C, text only) in the browser, over a compact JSON

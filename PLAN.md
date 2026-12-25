@@ -6,11 +6,12 @@ Update the **Status** and **Next steps** sections at the end of every working se
 
 ---
 
-## 1. Status (2026-12-21)
+## 1. Status (2026-12-25)
 
 - **RAG go-ahead (2026-12-21): Anas Tasadduq (owner) gave the go-ahead for the question-answering work in
   `RAG_PLAN.md`; it waits for no one else.** Phase 0 done 2026-12-10; Phase 1 data build (`rag/build.py`) done
-  2026-12-21 on the fork `aitasadduq/thanvi-khutbat` (details under §4, RAG entry). Transcription work is unchanged.
+  2026-12-21 and the site's search page 2026-12-25, on the fork `aitasadduq/thanvi-khutbat` (details under §4, RAG
+  entry), so Phase 1 is done. Transcription work is unchanged.
 
 - **Ayat (2026-12-06): every ayah on the site is now Quran.com's Indo-Pak text** with the owner's three words (rule 10). Volume 32 still not started.
 - **Owner (2026-11-15): finish Volume 31 but do not start Volume 32.**
@@ -472,7 +473,20 @@ owner rejects (DIFFERS decisions also go in quran-decisions.tsv so they survive 
   21,286 passages with a highlight link `vNN.html#p<page>~<locator>` from `build_site.locate()`, and 98,529
   head rows (45,761 heads + 52,768 sub-entries, heads merged as in the index). Passage text covers the page
   text word for word except the dropped خطبہ ماثورہ lines (counts per volume in `stats.json`).
-  Next (rest of Phase 1): the browser search page on the site (lists A and C, lexical, loaded on demand).
-  Transcription stays the priority.
+  **Phase 1 search page done 2026-12-25** (asked by Anas Tasadduq, same branch): `site/search.html` searches all
+  volumes in the browser, with no server: list A (BM25 over passage words) and list C (BM25 over index heads and
+  sub-entries, whose pages give passages), fused by reciprocal rank (k = 60) with heading/main as a small
+  tie-break; ayah references (`2:183`, `۲:۱۸۳`, «البقرہ ۱۸۳») go straight to the passages quoting that ayah; a
+  volume filter; results show the passage's best 55-word window with the query words marked, its matching index
+  terms as badges, and a link that opens the page with the passage start highlighted. Every volume page's top bar
+  and the home page link to it. Data: `python3 -I rag/build_search.py` (after `rag/build.py`, ~20 s) writes
+  `site/search/` (~89 MB in many small files; gitignored like `rag/data/`, so it must be built before the site is
+  published; a first search fetches about 2 MB, roughly 0.5 MB gzipped). The page's word normalisation is generated from
+  `khutbat_data.normalise` and was checked identical to it on 801 sample texts. Checked in headless Chromium
+  (desktop and phone): the plan's own examples come first (تلاوت فرض کفایہ → Vol 2 p. 16; انگریز حمائل →
+  Vol 2 pp. 17–18), `2:183` finds 22 passages, no console errors. Limits: exact words only (no other word
+  forms), Urdu script only; English and Roman Urdu need Phase 2 vectors.
+  Next: Phase 2 (bge-m3 vectors, evaluation set, then tuning the fusion weights). Publishing the site still waits
+  for the owner's approval of the public site repo. Transcription stays the priority.
 - Still open with the owner: the master heading list for the index (HANDOFF §2); creating the public site repo
   `iatasadduq/thanvi-khutbat-site` and turning on GitHub Pages (only after the owner approves).
