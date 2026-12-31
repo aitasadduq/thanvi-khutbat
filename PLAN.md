@@ -524,7 +524,10 @@ owner rejects (DIFFERS decisions also go in quran-decisions.tsv so they survive 
   model), `rag/embed.py` (bge-m3 vectors; without `--run` it only reports; can stop and go on; embeds only changed text;
   vectors of another text version are refused), `rag/evaluate.py` + `rag/eval/` (145 rows of test questions, right
   answers by volume and page, not passage id; `--check` lists rows a text correction has moved), `rag/test_rag.py`
-  (14 tests on made-up passages with a stand-in model; the real model has not been run).
+  (14 tests on made-up passages with a stand-in model). The real bge-m3 was run once on the four made-up test passages
+  only: list B put the right one first for 5 of 5 English/Roman queries. Speed on this 4-core machine with made-up text:
+  0.80 s per 290 words, 0.04 s per 12 words, so about 5.5 hours for everything on such a CPU (use `--minutes` and go on
+  later). In the cloud environment set `HF_HUB_DISABLE_XET=1`, or the model download is refused.
   Baseline without vectors, on a temporary build of the 2026-12-31 text (hit@5, a right page in the first 5): ayat 1.00;
   readers' questions Urdu 0.59, Roman Urdu 0.65, English 0.00; reworded stories Urdu 0.36, English 0.00. Launch gate
   (§8.3): ayat met, stories and questions not. English cannot work before the vectors exist.
