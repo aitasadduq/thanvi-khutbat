@@ -534,5 +534,8 @@ owner rejects (DIFFERS decisions also go in quran-decisions.tsv so they survive 
   --run`; `rag/evaluate.py --tune --write`; decide on the reranker. The GitHub Action of `RAG_PLAN.md` §9 is not written:
   it depends on where the embedding runs. Publishing the site still waits for the owner's approval of the public site
   repo. Transcription stays the priority.
+  **2026-12-31 (asked by Anas Tasadduq):** `RAG_PLAN.md` §5.4 added: vectors are keyed by the hash of their input text, so
+  a rebuild embeds only changed texts again, and page-number or id shifts cost nothing. `rag/embed.py` already worked
+  this way; no code changed. The vector cache is not in git and must be kept wherever the embedding runs.
 - Still open with the owner: the master heading list for the index (HANDOFF §2); creating the public site repo
   `iatasadduq/thanvi-khutbat-site` and turning on GitHub Pages (only after the owner approves).
