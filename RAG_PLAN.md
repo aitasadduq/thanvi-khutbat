@@ -94,6 +94,10 @@ page break (then it records every page it covers). Footnotes `[حاشیہ: …]`
 - `text` keeps the verified Arabic. The `﴿ref|` wrapper is removed and the reference goes to `ayat`.
 - The embedding input is `sermon | subheading | text`, not the whole term list, so passages don't all look alike to
   the model.
+- `hash` covers `text` only, so it is **not** the key for stored vectors: a new sermon title or sub-heading changes the
+  embedding input but not this hash. Vectors have their own hash (§5.4).
+- `id` holds the first page number and a letter, so a page-number fix can change it. Never use it as a key for anything
+  kept between rebuilds.
 - `sermon_meta` comes from the first page of each sermon when it states place and date (optional, best effort).
 
 ### 5.2 Index heads (`rag/data/heads.jsonl`)
@@ -113,6 +117,32 @@ own wording ("love of Allah", «اللہ سے محبت») can reach a head writt
 At 14,400 pages and roughly 2 passages a page: about 30k passage vectors and 30k head vectors, 1024-d, int8
 ≈ 60 MB together. That fits in memory on any free host and is fast to search with numpy, so no vector database
 is needed.
+
+### 5.4 Stored vectors: embed again only what changed
+
+Every vector is stored with the md5 of the exact text it was made from: `sermon | subheading | text` for a passage,
+`head > sub` for an index entry. This hash is the only key; the passage `id`, page numbers and row order are not part of
+it. After a rebuild, `rag/embed.py --run` looks up each hash, embeds only the texts whose hash is not stored, and puts
+`passages.npy` and `heads.npy` together again in the new row order. This covers all 119,786 texts, not only the 21,333
+passages.
+
+| Change in a rebuild | Embedded again |
+|---|---|
+| Page numbers or passage ids shift, text the same | nothing |
+| Passages change order, or some are removed | nothing |
+| Words corrected in a passage | that passage |
+| A correction moves the cut between passages (they are cut by word count) | the passages whose text moved; at most to the end of that sermon |
+| Sermon title or sub-heading corrected, or a page-number fix puts text under another sermon | the passages under it |
+| Index entry reworded or added | that entry |
+| Terms, ayah references or links changed | nothing (they are not in the input) |
+| Another model, or another way of building the input | everything |
+
+- **Keep the cache.** The saving depends on `rag/data/vectors/cache/` still being there. It is not in git, so wherever
+  the embedding runs (a cloud session or GitHub Action starts empty), save that folder after each run and put it back
+  before the next. Without it, all texts are embedded again.
+- The cache is separate for each model, but does not record `MAX_TOKENS`. If that setting changes, start a new cache.
+- Vectors are refused at search time when the embedded texts or their order differ from the current data, so run
+  `rag/embed.py --run` after every rebuild that changes them, even if nothing needs embedding.
 
 ## 6. Retrieval
 
@@ -254,9 +284,10 @@ Urdu is first written in Urdu letters by `rag/roman.py` without an LLM; the 60 q
 need a person's check; there are 98,453 index entries to embed, not about 30,000 (§5.3), so the vectors take 123 MB.
 
 - Embed passages and heads with bge-m3 (`FlagEmbedding` or `sentence-transformers`), store int8 `.npy` files and
-  hash-keyed caches so that only changed passages are embedded again.
+  hash-keyed caches so that only changed passages and index entries are embedded again (rules in §5.4).
 - A GitHub Action rebuilds the data on every push that touches page-notes, `toc.tsv` or `MERGE`. Vectors are
-  published as release assets or to the Space, not committed to git.
+  published as release assets or to the Space, not committed to git. The Action restores the vector cache before
+  embedding and saves it afterwards (§5.4).
 - Build the evaluation sets (§8.1, §8.2) and tune the fusion weights. Decide whether the reranker earns its place.
 
 ### Phase 3 — Answer API
