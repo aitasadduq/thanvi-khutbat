@@ -248,6 +248,11 @@ terms); `parse_terms` returns `Term` (type, section, head, sub, depth, subheadin
 
 ### Phase 2 — Vectors and evaluation (offline)
 
+**Code and test questions written 2026-12-31; embedding not started** (waits for the owner), so the weights are not tuned,
+the reranker is not decided and the GitHub Action is not written. See `PLAN.md` §4. Differences from this plan: Roman
+Urdu is first written in Urdu letters by `rag/roman.py` without an LLM; the 60 questions of §8.2 were drafted by Claude and
+need a person's check; there are 98,453 index entries to embed, not about 30,000 (§5.3), so the vectors take 123 MB.
+
 - Embed passages and heads with bge-m3 (`FlagEmbedding` or `sentence-transformers`), store int8 `.npy` files and
   hash-keyed caches so that only changed passages are embedded again.
 - A GitHub Action rebuilds the data on every push that touches page-notes, `toc.tsv` or `MERGE`. Vectors are

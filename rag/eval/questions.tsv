@@ -1,0 +1,61 @@
+id	lang	question	pages	urdu	note
+q01	en	Why is reciting the whole Quran fard kifayah while learning Fatiha is wajib?	2:16		RAG_PLAN.md §8.2
+q02	en	How did the Englishman read the letters Alif Lam Mim at the start of the surah?	2:17 2:18		RAG_PLAN.md §8.2
+q03	en	If true knowledge brings fear of Allah, how can a learned person be without fear?	2:280 2:281
+q04	en	In what sense can a man's wife and children be his enemies?	11:479 11:480
+q05	en	What did Shaykh Abdul Qadir Jilani ask before praying for forgiveness for a dead man?	10:157 10:158
+q06	en	How do dreams help us understand what happens in the grave (barzakh)?	14:70 14:71
+q07	en	What does the Prophet's prayer "O Allah, feed the one who feeds me" teach about trust in God and using means?	4:263 4:264
+q08	en	Why did people of insight not need miracles to recognise the Prophet, as with Abdullah ibn Salam?	1:278 1:279
+q09	en	Why did Khalid ibn al-Walid attack so fiercely when his cap fell in battle?	31:198
+q10	en	How does believing that disease is not contagious strengthen a person against illness?	24:246
+q11	en	Does abandoning prayer make a person an unbeliever, and what is the comparison with gamblers?	24:276
+q12	en	Do the jurists make the law or only reveal it, like high court judges?	17:17 17:18
+q13	en	How much land will the last person to enter Paradise be given?	1:313
+q14	en	Should orphans in religious schools be taught handicrafts?	30:315
+q15	en	How is dying compared to a child being born from the womb?	5:255
+q16	en	Since Allah has promised reward, is He obliged to give it?	3:390 3:391
+q17	en	What wisdom is there in natural grief at a loss?	9:412 9:413
+q18	ur	نسب اور خاندان پر فخر کرنا کیوں غلط ہے؟	8:162 8:163
+q19	ur	کافروں جیسا لباس پہننے میں ابھی کیا نقصان ہے؟	6:158
+q20	ur	آیت «ولا تموتن الا وانتم مسلمون» سے کامل تقویٰ کا کیا مطلب نکلتا ہے؟	17:68 17:69
+q21	ur	کوئی دوسرا شخص دین کا کام کرنے لگے تو مخلص آدمی کو کیسا لگنا چاہیے؟	15:99 15:100
+q22	ur	علم کے بغیر انسان اللہ کے نزدیک زیادہ عزت والا کیوں نہیں ہو سکتا؟	30:450
+q23	ur	اگر آدم علیہ السلام سے اب تک کوئی نہ مرتا تو دنیا کا کیا حال ہوتا؟	9:59
+q24	ur	وسوسے آتے ہوں تو کیا ذکر کا فائدہ ہوتا ہے؟	27:386
+q25	ur	درود شریف پڑھنے سے اصل فائدہ کس کا ہے؟	10:384
+q26	ur	دینی کام پر تنخواہ لینے والا مزدور ہے یا دین کا خادم، اس کی پہچان کیا ہے؟	27:283
+q27	ur	کیا دین بس اتنا ہے کہ کسی کو تکلیف نہ دو، باقی جو چاہے کرو؟	13:78
+q28	ur	اعتکاف کے لیے کیسی مسجد ہونی چاہیے اور عورت کہاں اعتکاف کرے؟	9:340
+q29	ur	رات کو پیٹ بھر کر کھا لیا تو روزے سے نفس کی قوت کیسے کم ہوئی؟	16:144 16:145
+q30	ur	لوگ دین میں ناکام کیوں رہتے ہیں؟	3:141 3:142
+q31	ur	شفاعت کی حدیث سے حضرت آدم علیہ السلام کا نبی ہونا کیسے ثابت ہوتا ہے؟	12:143 12:144
+q32	ur	روزے کے اجر کے ہمیشہ رہنے کی تین قسمیں کون سی ہیں؟	14:95
+q33	ur	شیطان نے مردود ہونے کے وقت جو درخواست کی وہ کیوں قبول ہوئی اور اس سے کیا سبق ملتا ہے؟	6:372 6:373
+q34	ur	صابر کلیری بارہ برس بے خود رہے تو ان کی نماز کا کیا ہوا؟	8:172
+q35	roman	kya auliya ke mazar par ja kar un se muraden mangna jaiz hai	3:167	کیا اولیاء کے مزار پر جا کر ان سے مرادیں مانگنا جائز ہے
+q36	roman	badnazri ke ilaj ki talkhi mein lazzat kaise hai, mirch aur tambaku ki misal	7:81 7:82	بد نظری کے علاج کی تلخی میں لذت کیسے ہے، مرچ اور تمباکو کی مثال
+q37	roman	bandar ke hath adrak ki girah lag gayi aur wo pansari ban baitha	13:313	بندر کے ہاتھ ادرک کی گرہ لگ گئی اور وہ پنساری بن بیٹھا
+q38	roman	muallima ne khwab mein hazrat fatima ko dekha ke syed larki ka khayal rakho	11:327	معلمہ نے خواب میں حضرت فاطمہ کو دیکھا کہ سید لڑکی کا خیال رکھو
+q39	roman	apni deeni khidmat par khushi hona nafs ka dhoka hai ya nahi, is ka imtihan kaise karen	1:416 1:417	اپنی دینی خدمت پر خوشی ہونا نفس کا دھوکا ہے یا نہیں، اس کا امتحان کیسے کریں
+q40	roman	ramzan ke akhri dinon mein sare gunah baraf ki tarah kaise pighal jate hain	16:451 16:452	رمضان کے آخری دنوں میں سارے گناہ برف کی طرح کیسے پگھل جاتے ہیں
+q41	roman	membari ke liye logon ki khushamad aur rishwat dena kaisa hai	8:158	ممبری کے لیے لوگوں کی خوشامد اور رشوت دینا کیسا ہے
+q42	roman	ustad ne ghusse mein bachon ko mara to un se maafi kaise mange	25:102 25:103	استاد نے غصہ میں بچوں کو مارا تو ان سے معافی کیسے مانگے
+q43	roman	sagan e dunya aur sautelan e dunya kaun hain	6:291 6:292	سگان دنیا اور سوتیلان دنیا کون ہیں
+q44	roman	qari sahab ne hajj par jane ke liye jahaz mein bhangi ki mulazmat kyun qabool ki	10:177 10:178	قاری صاحب نے حج پر جانے کے لیے جہاز میں بھنگی کی ملازمت کیوں قبول کی
+q45	roman	makkah mein aik shakhs ne amama na bandhne par toka to kya jawab diya	25:57 25:58	مکہ میں ایک شخص نے عمامہ نہ باندھنے پر ٹوکا تو کیا جواب دیا
+q46	roman	imam abu hanifa ko larke ne kaha aap sambhal kar chalen	15:321	امام ابو حنیفہ کو لڑکے نے کہا آپ سنبھل کر چلیں
+q47	roman	nikah mein sirf biwi ko qabool kiya tha nan nafqa ko nahi, is misal se kalma ka kya matlab samjhaya	4:77	نکاح میں صرف بیوی کو قبول کیا تھا نان نفقہ کو نہیں، اس مثال سے کلمہ کا کیا مطلب سمجھایا
+q48	roman	kya dua sirf un kamon ke liye hai jo insan ke ikhtiyar mein nahi	7:319 7:320	کیا دعا صرف ان کاموں کے لیے ہے جو انسان کے اختیار میں نہیں
+q49	roman	ghar ke kharch ke liye di hui raqam biwi ki milkiyat hai ya amanat	20:183	گھر کے خرچ کے لیے دی ہوئی رقم بیوی کی ملکیت ہے یا امانت
+q50	roman	roza rakhne se fasiq log bhi gunah kyun kam kar dete hain	16:144	روزہ رکھنے سے فاسق لوگ بھی گناہ کیوں کم کر دیتے ہیں
+q51	roman	jis alim ko khuda ka khauf na ho kya wo alim hai	2:280 2:281	جس عالم کو خدا کا خوف نہ ہو کیا وہ عالم ہے
+q52	en	What does he say about investing in cryptocurrency?	none
+q53	en	What is his opinion of Muhammad Asad's English translation of the Quran?	none
+q54	en	What did he say about the first men who walked on the moon?	none
+q55	ur	موبائل فون پر قرآن پڑھنے کے لیے وضو کے بارے میں کیا فرمایا؟	none
+q56	ur	خلا میں جانے والے مسافر نماز میں قبلہ کیسے طے کریں؟	none
+q57	ur	پاکستان کے آئین کے بارے میں حضرت کی کیا رائے ہے؟	none
+q58	roman	corona ki vaccine lagwana kaisa hai	none	کورونا کی ویکسین لگوانا کیسا ہے
+q59	roman	television par cricket dekhna jaiz hai	none	ٹیلی ویژن پر کرکٹ دیکھنا جائز ہے
+q60	roman	credit card ka istemal jaiz hai ya nahi	none	کریڈٹ کارڈ کا استعمال جائز ہے یا نہیں

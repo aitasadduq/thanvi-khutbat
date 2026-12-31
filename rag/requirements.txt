@@ -1,0 +1,4 @@
+# Phase 1 and the word search need only Python's standard library and numpy.
+numpy>=2.0
+# Only for rag/embed.py --run, searching with vectors, and the optional reranker (downloads the models from huggingface.co).
+sentence-transformers>=5.0

@@ -12,6 +12,8 @@ Update the **Status** and **Next steps** sections at the end of every working se
   `RAG_PLAN.md`; it waits for no one else.** Phase 0 done 2026-12-10; Phase 1 data build (`rag/build.py`) done
   2026-12-21 and the site's search page 2026-12-25, on the fork `aitasadduq/thanvi-khutbat` (details under §4, RAG
   entry), so Phase 1 is done. Transcription work is unchanged.
+- **RAG Phase 2 code and test questions written 2026-12-31, on the fork's branch `claude/project-thread-eslij2`; the
+  embedding has not been started and waits for Anas Tasadduq's go-ahead** (details under §4, RAG entry).
 - **2026-12-31 (asked by Anas Tasadduq): the 24 transcription commits of 2026-12-22…23 (branch
   `claude/intelligent-rubin-6nl3vu`, up to 6fd80305, the ayat scan check below) merged into the RAG branch
   `claude/project-thread-coxv41`, not rebuilt yet (as asked).** Conflicts: this file (both kept) and `site/v29.html`
@@ -514,7 +516,23 @@ owner rejects (DIFFERS decisions also go in quran-decisions.tsv so they survive 
   (desktop and phone): the plan's own examples come first (تلاوت فرض کفایہ → Vol 2 p. 16; انگریز حمائل →
   Vol 2 pp. 17–18), `2:183` finds 22 passages, no console errors. Limits: exact words only (no other word
   forms), Urdu script only; English and Roman Urdu need Phase 2 vectors.
-  Next: Phase 2 (bge-m3 vectors, evaluation set, then tuning the fusion weights). Publishing the site still waits
-  for the owner's approval of the public site repo. Transcription stays the priority.
+  **Phase 2 code and test questions written 2026-12-31** (asked by Anas Tasadduq: "start phase two now. In a new
+  branch, but do not start the embedding yet. Maybe I will do the rebuild before we start the embedding"; branch
+  `claude/project-thread-eslij2` on the fork, on top of `claude/project-thread-coxv41` at 6ff9b17c). **Nothing is
+  embedded and nothing in the repo was rebuilt.** Files: `rag/retrieve.py` (look-up of ayah references, volume + page
+  and sermon titles; lists A, B, C; fusion; optional reranker), `rag/roman.py` (Roman Urdu to Urdu letters without a
+  model), `rag/embed.py` (bge-m3 vectors; without `--run` it only reports; can stop and go on; embeds only changed text;
+  vectors of another text version are refused), `rag/evaluate.py` + `rag/eval/` (145 rows of test questions, right
+  answers by volume and page, not passage id; `--check` lists rows a text correction has moved), `rag/test_rag.py`
+  (14 tests on made-up passages with a stand-in model; the real model has not been run).
+  Baseline without vectors, on a temporary build of the 2026-12-31 text (hit@5, a right page in the first 5): ayat 1.00;
+  readers' questions Urdu 0.59, Roman Urdu 0.65, English 0.00; reworded stories Urdu 0.36, English 0.00. Launch gate
+  (§8.3): ayat met, stories and questions not. English cannot work before the vectors exist.
+  To embed: 119,786 texts (21,333 passages + 98,453 index entries), 123 MB as int8.
+  Next, in this order: the owner checks `rag/eval/questions.tsv` (drafted by Claude); review of the 281 ayat-scan
+  entries; rebuild; `rag/evaluate.py --check`; the owner's go-ahead for the embedding and where it runs; `rag/embed.py
+  --run`; `rag/evaluate.py --tune --write`; decide on the reranker. The GitHub Action of `RAG_PLAN.md` §9 is not written:
+  it depends on where the embedding runs. Publishing the site still waits for the owner's approval of the public site
+  repo. Transcription stays the priority.
 - Still open with the owner: the master heading list for the index (HANDOFF §2); creating the public site repo
   `iatasadduq/thanvi-khutbat-site` and turning on GitHub Pages (only after the owner approves).
