@@ -29,3 +29,16 @@
 | 451 (pr. 450) | book title | «دیکھو رد المختار میں لکھا ہے» | kept as printed | misprint for «رد المحتار» (ابن عابدین); the term head uses the standard spelling |
 | 454 (pr. 453) | unclear word | «یہ صفت کسی اور کے لئے نہیں ہو سکتی وہ صبر یا ہے» | kept as printed | probably a misprint for «کبریا»; in the same passage «اس کے عموں کو» is perhaps «اس کے عموم کو», and «چھ نہ کچھ» is a misprint for «کچھ نہ کچھ» |
 | 455 (pr. 454) | Arabic word split | «زور والقبور واکثروا ذکر ہاذم اللذات» | corrected to «زوروا القبور» | the print splits the word wrongly; the hadith is marked «بلفظ آخر» and cited as سنن ابن ماجہ ۱۵۶۹ |
+| p52 (PDF 53) | Ayah transcription | «تحسبها جامدة وهى تمر مر السحاب» | the book's own words restored | Our copy began two words before the book does. Found by the scan check of 2026-12-22 |
+| p62 (PDF 63) | Ayah transcription | «… واولئك من الصلحين» | the book's own words restored | Our copy stopped before the last words. Found by the scan check of 2026-12-22 |
+| p64 (PDF 65) | Ayah transcription | «تامرون بالمعروف وتنهون عن المنكر وتؤمنون بالله» | the book's own words restored | The words are 3:110; our copy had put 3:114. Found by the scan check of 2026-12-22 |
+| p64 (PDF 65) | Ayah transcription | «… فى الخيرات واولئك من الصلحين» | the book's own words restored | Our copy stopped before the last words. Found by the scan check of 2026-12-22 |
+| p83 (PDF 84) | Ayah transcription | «… وما انزل اليكم من ربكم» | the book's own words restored | Our copy stopped a word early. Found by the scan check of 2026-12-22 |
+| p204 (PDF 205) | Ayah wording | «همت ان تفشلا» | ﴿3:122﴾ «هَمَّتۡ طَّآٮِٕفَتٰنِ مِنۡكُمۡ اَنۡ تَفۡشَلَاۙ» | «طائفتٰن منكم» left out between «هَمَّتۡ» and «اَنۡ تَفۡشَلَا». Found by the scan check of 2026-12-22, for the owner |
+| p211 (PDF 212) | Ayah transcription | «… وتاب الله عليكم» | the book's own words restored | Our copy stopped a word early. Found by the scan check of 2026-12-22 |
+| p223 (PDF 224) | Ayah transcription | «يتوب عليهم» | the book's own words restored | Our copy began a word early. Found by the scan check of 2026-12-22 |
+| p231 (PDF 232) | Ayah wording | «ان لا تخش قلوبهم» | ﴿57:16﴾ «اَنۡ تَخۡشَعَ قُلُوۡبُهُمۡ» | «لا» is not in the ayah («اَنۡ تَخۡشَعَ قُلُوۡبُهُمۡ»), and «تخش» is short of its ع. The book's explanation reads it as «lest their hearts…». Found by the scan check of 2026-12-22, for the owner |
+| p261 (PDF 262) | Ayah transcription | «… فخراج ربك خير» | the book's own words restored | Our copy stopped a word early. Found by the scan check of 2026-12-22 |
+| p408 (PDF 409) | Ayah transcription | «… وكنا لحكمهم شهدين» | the book's own words restored | Our copy stopped a word early. Found by the scan check of 2026-12-22 |
+| p430 (PDF 431) | Ayah transcription | «… قالوا لا تخف» | the book's own words restored | Our copy stopped a word early. Found by the scan check of 2026-12-22 |
+| p445 (PDF 446) | Ayah transcription | «اومن كان ميتا فاحيينه» | the book's own words restored | Our copy ran a word past the book. Found by the scan check of 2026-12-22 |

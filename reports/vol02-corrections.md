@@ -21,3 +21,7 @@ owner at the end of the volume; the owner may ask for any correction to be rever
 | 253 | hadith (wording slip) | «ارءیت لو مررت علی قبری اکنت تسجد له» | «… مررت بقبری …» (سنن ابی داؤد 2140) | auto (owner's rule 2026-10-30); scan checked: book has علی قبری |
 | 372 | hadith (wording slip) | «… یذکر اللہ فی کل احیانه» | «… یذکر اللہ علی کل احیانه» (سنن ترمذی 3384، صحیح مسلم) | auto; scan checked: book has فی |
 | 436 | hadith (wording slip) | «… ویده الذی یبطش به» | «… ویده التی یبطش بها» (صحیح بخاری؛ اربعین نووی 38) | auto; book's grammar slip (ید is feminine) |
+| p40 (PDF 41) | Ayah wording | «ولعلك باخع نفسك …» | ﴿26:3﴾ «لَعَلَّكَ بَاخِعٌ نَّـفۡسَكَ اَلَّا يَكُوۡنُوۡا مُؤۡمِنِيۡنَ» | The book adds و before لَعَلَّكَ (four phrases are strung together here). Found by the scan check of 2026-12-22, for the owner |
+| p88 (PDF 89) | Ayah wording | «ليد برواایاته وليتذكر الوالالباب» | ﴿38:29﴾ «لِّيَدَّبَّرُوۡۤا اٰيٰتِهٖ وَلِيَتَذَكَّرَ اُولُوا الۡاَلۡبَابِ» | Misprint: الوالالباب for اُولُوا الۡاَلۡبَابِ; لِيَدَّبَّرُوۡۤا broken in two. Found by the scan check of 2026-12-22, for the owner |
+| p207 (PDF 208) | Ayah transcription | «نحن اعلم بما يقولون» | the book's own words restored | The transcription had يستمعون (17:47); the book prints يقولون. Found by the scan check of 2026-12-22 |
+| p310 (PDF 311) | Ayah wording | «فانشذوا» | ﴿58:11﴾ «فَانْشُزُوۡا» | Misprint: ذ for ز. Found by the scan check of 2026-12-22, for the owner |

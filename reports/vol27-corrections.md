@@ -73,3 +73,10 @@
 | 424 (pr. 423) | misprints | «جماعت سے بھی روک دیا گیا»; «یہ حاصل ہے دوسری تفسیر کا واللہ علم»; «تنزیہ کا حال استغناء ہے» | kept as printed | sense needs «جماع سے», «واللہ اعلم», «حاصل» |
 | 437 (pr. 436) | misprint | «تو اس آیت کو تخلیہ کو تحلیہ پر مقدم کیا گیا ہے» | kept as printed | sense needs «اس آیت میں» |
 | 441 (pr. 440) | ornament | the calligraphic «بحمد اللہ» at the foot of the last page | left out | end-of-volume ornament, not text |
+| p45 (PDF 46) | Ayah wording | «بغير علم ولا ولا هدى كتب منير» | ﴿31:20﴾ «وَمِنَ النَّاسِ مَنۡ يُّجَادِلُ فِى اللّٰهِ بِغَيۡرِ عِلۡمٍ وَّلَا هُدًى وَّلَا كِتٰبٍ مُّنِيۡرٍ» | The second «ولا» is out of place: «وَّلَا هُدًى وَّلَا كِتٰبٍ». Found by the scan check of 2026-12-22, for the owner |
+| p48 (PDF 49) | Ayah wording | «ما كسبت ايديكم» | ﴿42:30﴾ «فَبِمَا كَسَبَتۡ اَيۡدِيۡكُمۡ» | «ما» for «فبما». Found by the scan check of 2026-12-22, for the owner |
+| p72 (PDF 73) | Ayah transcription | «ولا تتبعن سبيل الذين لا يعلمون» | the book's own words restored | Our copy left out the first word. Found by the scan check of 2026-12-22 |
+| p126 (PDF 127) | Ayah transcription | «لا تزكوا انفسكم» | the book's own words restored | Our copy left out the first word. Found by the scan check of 2026-12-22 |
+| p241 (PDF 242) | Ayah transcription | «انزل الله عليك الكتب والحكمة» | the book's own words restored | Our copy left out the first word. Found by the scan check of 2026-12-22 |
+| p296 (PDF 297) | Ayah wording | «ان ربكم لرءوف الرحيم» | ﴿16:7﴾ «وَتَحۡمِلُ اَثۡقَالَـكُمۡ اِلٰى بَلَدٍ لَّمۡ تَكُوۡنُوۡا بٰلِغِيۡهِ اِلَّا بِشِقِّ الۡاَنۡفُسِؕ اِنَّ رَبَّكُمۡ لَرَءُوۡفٌ رَّحِيۡمٌۙ» | «الرحيم» for «رحيم». Found by the scan check of 2026-12-22, for the owner |
+| p391 (PDF 392) | Ayah wording | «ومن يكفر بالطاغوت» | ﴿2:256﴾ «فَمَنۡ يَّكۡفُرۡ بِالطَّاغُوۡتِ وَيُؤۡمِنۡۢ بِاللّٰهِ» | «ومن» for «فمن». Found by the scan check of 2026-12-22, for the owner |

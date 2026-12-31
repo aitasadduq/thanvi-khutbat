@@ -72,3 +72,7 @@
 |---|---|---|---|---|
 | p44 (PDF 45) | Hadith reading | "ستروں ربکم" | "سترون ربکم" | Printing slip (Urdu ں for ن); Bukhari/Tirmidhi "سترون ربکم". |
 | p102 (PDF 103) | Hadith reading (Shama'il, Hind b. Abi Hala) | "کان وصاف الرسول اللہ" | "کان وصافا لرسول اللہ" | Word division slip; Shama'il al-Tirmidhi. |
+| p128 (PDF 129) | Ayah wording | «انزلنا اليكم ذكر ارسولا رسولا» | ﴿65:10-11﴾ «اَنۡزَلَ اللّٰهُ اِلَيۡكُمۡ ذِكۡرًاۙ ۝ رَّسُوۡلًا» | انزلنا for اَنۡزَلَ اللّٰهُ; also ذِكۡرًا رَّسُوۡلًا printed «ذكر ارسولا رسولا». Found by the scan check of 2026-12-22, for the owner |
+| p143 (PDF 144) | Ayah wording | «ولا تجهر يصلاتك …» | ﴿17:110﴾ «وَلَا تَجۡهَرۡ بِصَلَاتِكَ وَلَا تُخَافِتۡ بِهَا وَابۡتَغِ بَيۡنَ ذٰلِكَ سَبِيۡلًا» | Misprint: ي for ب in بِصَلَاتِكَ. Found by the scan check of 2026-12-22, for the owner |
+| p228 (PDF 229) | Ayah wording | «ان الله بكل شئ محيط» | ﴿41:54﴾ «اِنَّهٗ بِكُلِّ شَىۡءٍ مُّحِيۡطٌࣖ» | ان الله for اِنَّهٗ. Found by the scan check of 2026-12-22, for the owner |
+| p415 (PDF 416) | Ayah wording | «واحل الله البيع وحرام الربوا» | ﴿2:275﴾ «وَاَحَلَّ اللّٰهُ الۡبَيۡعَ وَحَرَّمَ الرِّبٰواؕ» | Misprint: a stray alif, حرام for حَرَّمَ. Found by the scan check of 2026-12-22, for the owner |

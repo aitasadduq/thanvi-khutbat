@@ -162,3 +162,18 @@
 | all | toc | `toc.tsv` regenerated from the page headings (484 rows); title-page printed numbers ترجیح المفسدہ 169 and ازالۃ الغین 265 (the اجمالی فہرست has 170, 266) | headings-derived numbers used |
 | all | mark_arabic | `reports/vol28-quran-check.md`: DIFFERS 0, CITE 0, ARABIC 0; `--write` added the waqf marks to the marked spans | written |
 | all | check_hadith | `reports/vol28-hadith-check.md`: 14 differs, all the book's wording (recorded with «بصورت» at transcription, e.g. p. 122 «فلیعجل», p. 167 «من لم شکر الناس», p. 377 «محمد الرسول») or normalisation noise | kept as printed |
+| p102 (PDF 103) | Ayah wording | «كل مختار فخور» | ﴿31:18﴾ «اِنَّ اللّٰهَ لَا يُحِبُّ كُلَّ مُخۡتَالٍ فَخُوۡرٍۚ» | «مختار» for «مختال». Found by the scan check of 2026-12-22, for the owner |
+| p126 (PDF 127) | Ayah transcription | «ان تجتنبوا كبائر …» | the book's own words restored | Our copy left out the first word. Found by the scan check of 2026-12-22 |
+| p141 (PDF 142) | Ayah wording | «وتذكروا نعمة ربكم» | ﴿43:13﴾ «ثُمَّ تَذۡكُرُوۡا نِعۡمَةَ رَبِّكُمۡ» | «وتذكروا» for «ثم تذكروا». Found by the scan check of 2026-12-22, for the owner |
+| p174 (PDF 175) | Ayah wording | «فاثمهما اكبر من نفعهما» | ﴿2:219﴾ «وَاِثۡمُهُمَآ اَكۡبَرُ مِنۡ نَّفۡعِهِمَاؕ» | «فاثمهما» for «واثمهما». Found by the scan check of 2026-12-22, for the owner |
+| p206 (PDF 207) | Ayah wording | «ولا تخضعن بالقول» | ﴿33:32﴾ «فَلَا تَخۡضَعۡنَ بِالۡقَوۡلِ فَيَـطۡمَعَ الَّذِىۡ فِىۡ قَلۡبِهٖ مَرَضٌ» | «ولا» for «فلا». Found by the scan check of 2026-12-22, for the owner |
+| p229 (PDF 230) | Ayah wording | «مال هذ الكتاب» | ﴿18:49﴾ «مَالِ هٰذَا الۡـكِتٰبِ لَا يُغَادِرُ صَغِيۡرَةً وَّلَا كَبِيۡرَةً … وَلَا يَظۡلِمُ رَبُّكَ اَحَدًاࣖ» | The final alif of «هذا» is missing. Found by the scan check of 2026-12-22, for the owner |
+| p266 (PDF 267) | Ayah wording | «بهذ البلد» | ﴿90:1﴾ «لَاۤ اُقۡسِمُ بِهٰذَا الۡبَلَدِۙ» | The final alif of «هذا» is missing. Found by the scan check of 2026-12-22, for the owner |
+| p266 (PDF 267) | Ayah wording | «الم لجعل له عينين» | ﴿90:8﴾ «اَلَمۡ نَجۡعَلۡ لَّهٗ عَيۡنَيۡنِۙ» | «لجعل» for «نجعل». Found by the scan check of 2026-12-22, for the owner |
+| p285 (PDF 286) | Ayah wording | «بهذ البلد» | ﴿90:1﴾ «لَاۤ اُقۡسِمُ بِهٰذَا الۡبَلَدِۙ» | The final alif of «هذا» is missing. Found by the scan check of 2026-12-22, for the owner |
+| p305 (PDF 306) | Ayah wording | «وانزلنا الحديه» | ﴿57:25﴾ «وَاَنۡزَلۡنَا الۡحَـدِيۡدَ فِيۡهِ بَاۡسٌ شَدِيۡدٌ» | «الحديه» for «الحديد». Found by the scan check of 2026-12-22, for the owner |
+| p312 (PDF 313) | Ayah wording | «ختم الله على سمعهم» | ﴿2:7﴾ «خَتَمَ اللّٰهُ عَلَىٰ قُلُوۡبِهِمۡ وَعَلٰى سَمۡعِهِمۡؕ» | «قلوبهم وعلى» left out between «على» and «سمعهم». Found by the scan check of 2026-12-22, for the owner |
+| p47 (PDF 48) | Ayah transcription | «زرتم المقابر» | the book's own words restored | Our copy began a word early. Found by the scan check of 2026-12-22 |
+| p285 (PDF 286) | Ayah transcription | «ان الله اشترى من المؤمنين» | the book's own words restored | Our copy stopped a word early. Found by the scan check of 2026-12-22 |
+| p315 (PDF 316) | Ayah transcription | «هديناه النجدين» | the book's own words restored | Our copy left out the first word. Found by the scan check of 2026-12-22 |
+| p350 (PDF 351) | Ayah transcription | «لولا نزل هذا القرآن …» | the book's own words restored | Our copy left out the first word. Found by the scan check of 2026-12-22 |

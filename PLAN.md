@@ -6,13 +6,41 @@ Update the **Status** and **Next steps** sections at the end of every working se
 
 ---
 
-## 1. Status (2026-12-25)
+## 1. Status (2026-12-31)
 
 - **RAG go-ahead (2026-12-21): Anas Tasadduq (owner) gave the go-ahead for the question-answering work in
   `RAG_PLAN.md`; it waits for no one else.** Phase 0 done 2026-12-10; Phase 1 data build (`rag/build.py`) done
   2026-12-21 and the site's search page 2026-12-25, on the fork `aitasadduq/thanvi-khutbat` (details under §4, RAG
   entry), so Phase 1 is done. Transcription work is unchanged.
-
+- **2026-12-31 (asked by Anas Tasadduq): the 24 transcription commits of 2026-12-22…23 (branch
+  `claude/intelligent-rubin-6nl3vu`, up to 6fd80305, the ayat scan check below) merged into the RAG branch
+  `claude/project-thread-coxv41`, not rebuilt yet (as asked).** Conflicts: this file (both kept) and `site/v29.html`
+  (generated; the transcription branch's copy kept, so it lacks the «تلاش» link until the site is rebuilt). The other
+  `site/vNN.html` files merged line by line. Out of date until rebuilt: every `site/vNN.html` as a build (the
+  search link and the corrected text sit together only by merge), `rag/data/` and `site/search/` (built from the
+  2026-12-06 text; gitignored, so not in the branch). Rebuild order: `tools/build_site.py site`, `rag/build.py`,
+  `rag/build_search.py` (indexes were already rebuilt on the transcription branch).
+- **Ayat checked against the scans (2026-12-22, all of Vols 1–31):** the transcription had typed the Qur'an's words in
+  places where the book prints something else, unreported (`mark_arabic.py` compares the *transcription*, not the scan, so
+  "DIFFERS 0" does not prove the book has no misprinted ayat). Every quotation was compared with the scan by OCR
+  (`tools/scan_ayat.py`, `tools/scan_cut.py`) and each doubtful line read by eye. Results (all 31 volumes) in
+  `reports/ayat-scan-summary.md`, made from `reports/ayat-scan-findings.tsv`: 159 misprints or different wordings, 36
+  spacing/missing-alif slips, 470 quotations (+29 in Vol 6's report) that leave out an opening و/ف or a word, 78 slips of
+  our own copy (**corrected**), 8 references changed. Limits: letters only (vowel marks and hamza seats not checked);
+  quotations the OCR confirmed in full were not read by eye.
+  Also fixed: page numbers in Vols 11 (450–494), 14 (65–80) and 29 (a missing page header), ayat split over a page break
+  (Vols 3, 21, 26), text of Vol 20 pp. 203/204. Ayah wording on the site was not changed for the book's misprints.
+  **Owner (2026-12-23): keep the Qur'an's full words** where the book leaves out an opening و/ف (or a word); the site
+  stays as it is there and the omission is only reported. Applies to all volumes.
+  **Owner (2026-12-23): fixed both open points.** Vol 6 pp. 137 and 344 cut to what is printed; p. 479 was *not* cut: the
+  book prints the ayah in two pieces with the translation between, now set that way. References changed to the ayah whose
+  exact words are printed: 53:28 → 10:36 (Vol 14 pp. 99 second place, 100, 104 twice; Vol 15 p. 343), 14:10 → 36:15
+  (Vol 15 p. 45), 25:43 → 45:23 (Vol 19 p. 142), 2:62 → 10:62 (Vol 19 p. 297), with their index terms.
+  **Waiting for the owner:** the review of these in the review tool (Volume "All volumes", Report "Ayat scan check": 281
+  entries, the 11 fixes first). Decisions are saved in `reports/volNN-review.tsv` (report `scan`); then apply the
+  rejected or edited ones by hand.
+  When transcribing, type an ayah as the book prints it and stop where the book stops, but keep an opening و/ف that the
+  book leaves out, and report it.
 - **Ayat (2026-12-06): every ayah on the site is now Quran.com's Indo-Pak text** with the owner's three words (rule 10). Volume 32 still not started.
 - **Owner (2026-11-15): finish Volume 31 but do not start Volume 32.**
 - **Report review tool (2026-11-20, from Anas Tasadduq's PR, fixed):** `python3 -I tools/review_reports.py` opens a local browser page (127.0.0.1 only) to accept or reject the entries of the corrections, Qur'an-check and hadith-check reports beside the scan. Decisions: corrections → inline `<!-- review: … -->` mark in the report (manual edits stored as changed lines only); Qur'an DIFFERS/DECIDED/KEPT → the volume's `quran-decisions.tsv` (then run `mark_arabic.py --write`); everything else → `reports/volNN-review.tsv`, so re-running the checks loses nothing. It never edits `page-notes/`: applying accepted edits and reverting rejected corrections stays a separate step (see the standing line under Next steps).
